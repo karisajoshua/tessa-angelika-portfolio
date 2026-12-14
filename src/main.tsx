@@ -35,6 +35,10 @@ function CourseGallery({slug}:{slug:string}) {
   const complete = files.filter(file => file.startsWith('00-'));
   const [selected, setSelected] = React.useState(0);
   const [active, setActive] = React.useState<number|null>(null);
+  const [zoom,setZoom] = React.useState(100);
+  const scrollPane = React.useRef<HTMLDivElement>(null);
+  const longImage = active!==null && files[active]?.startsWith('00-');
+  React.useEffect(()=>{setZoom(100);if(scrollPane.current){scrollPane.current.scrollTop=0;scrollPane.current.scrollLeft=0;}},[active]);
   const dialog = React.useRef<HTMLDialogElement>(null);
   const opener = React.useRef<HTMLElement|null>(null);
   const track = React.useRef<HTMLDivElement>(null);
@@ -99,12 +103,12 @@ function CourseGallery({slug}:{slug:string}) {
       <dialog className="courseViewer" ref={dialog} aria-label="Course screenshot viewer"
         onCancel={event=>{event.preventDefault();close();}}
         onKeyDown={event=>{
-          if(event.key==='ArrowLeft'){event.preventDefault();move(-1);}
-          if(event.key==='ArrowRight'){event.preventDefault();move(1);}
+          if(!longImage&&event.key==='ArrowLeft'){event.preventDefault();move(-1);}
+          if(!longImage&&event.key==='ArrowRight'){event.preventDefault();move(1);}
         }}>
-        {active!==null&&<div className="courseViewerBody">
-          <header><span aria-live="polite">{active+1} / {files.length}</span><button type="button" onClick={close} autoFocus>Close ×</button></header>
-          <img src={url(files[active])} alt={label(files[active])}/>
+        {active!==null&&<div className={longImage?"courseViewerBody courseViewerLong":"courseViewerBody"} style={longImage?{height:"100%",minHeight:0,justifyContent:"flex-start",overflow:"hidden"}:undefined}>
+          <header style={{flexShrink:0}}><span aria-live="polite">{longImage?"Full module · Scroll to explore":`${active+1} / ${files.length}`}</span><button type="button" onClick={close} autoFocus>Close ×</button></header>
+          {longImage?<><div className="courseControls" style={{display:"flex",flexWrap:"wrap",justifyContent:"center",alignItems:"center",gap:8,flexShrink:0}} aria-label="Image zoom controls"><button type="button" disabled={zoom<=75} onClick={()=>setZoom(z=>Math.max(75,z-25))} aria-label="Zoom out">−</button><span aria-live="polite">{zoom}%</span><button type="button" disabled={zoom>=300} onClick={()=>setZoom(z=>Math.min(300,z+25))} aria-label="Zoom in">+</button><button type="button" onClick={()=>setZoom(100)}>Reset</button></div><div ref={scrollPane} tabIndex={0} role="region" aria-label="Scrollable full module image" style={{width:"100%",flex:"1 1 0",minHeight:0,overflow:"auto",overscrollBehavior:"contain",borderRadius:8,background:"#211a1e"}}><div style={{width:`${zoom}%`,maxWidth: `${1100*zoom/100}px`,margin:"0 auto"}}><img key={files[active]} src={url(files[active])} alt={label(files[active])} style={{display:"block",width:"100%",height:"auto",maxHeight:"none",maxWidth:"none"}}/></div></div></>:<img src={url(files[active])} alt={label(files[active])}/>}
           <p>{label(files[active])}</p>
           <div className="courseControls"><button type="button" onClick={()=>move(-1)}>← Previous</button><button type="button" onClick={()=>move(1)}>Next →</button></div>
           <a href={url(files[active])} target="_blank" rel="noopener noreferrer">Open original size ↗</a>
