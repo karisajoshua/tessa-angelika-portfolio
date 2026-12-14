@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you survive a day online?</title>
+<meta name="claude:search" content="A beginner cybersecurity course built as a game on a pretend phone. Learners get through one day online: build a strong password, sort scam and safe messages, tap the red flags in a phishing email, turn on 2-step verification, choose safely on café Wi-Fi, update their phone and spot oversharing in a social post, earning shield points as they go. Bold blue and white design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0650ec;--blued:#0436a8;--ink:#0b1020;--soft:#4b5468;--bg:#f3f6ff;--line:#d9e1f5;--white:#fff;--lime:#c8f560;--red:#e5383b;--green:#12a150}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(46px,7vw,90px)}h2{font-size:clamp(34px,5vw,56px)}h3{font-size:22px;font-weight:700}
+p{margin:0}
+button{font:600 18px Inter,Arial,sans-serif;cursor:pointer;min-height:48px;border-radius:14px;border:2px solid var(--blue);background:var(--blue);color:#fff;padding:10px 22px}
+button.ghost{background:#fff;color:var(--blue)}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.small{font-size:16px;color:var(--soft)}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1.5px solid var(--line);padding:10px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{height:34px;width:auto;display:block}
+.shield{display:flex;align-items:center;gap:10px;font:700 17px Inter,Arial,sans-serif}
+.shield svg{width:30px;height:34px}
+.meter{width:150px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .6s}
+@media(max-width:560px){.meter{width:70px}.top img{height:26px}}
+
+/* level layout */
+.lv{padding:clamp(56px,8vw,100px) max(5vw,16px)}
+.lv:nth-of-type(even){background:#fff}
+.wrap{max-width:1100px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center}
+@media(max-width:860px){.grid{grid-template-columns:1fr;justify-items:center}.grid>div:first-child{justify-self:stretch}}
+.tag{display:inline-flex;gap:8px;align-items:center;font:700 16px Inter,Arial,sans-serif;color:var(--blue);background:#e3ebff;border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.lead{font-size:22px;color:var(--soft);margin-top:14px;max-width:34ch}
+.fb{margin-top:16px;font-size:19px;font-weight:600;min-height:30px}
+.ok{color:var(--green)}.no{color:var(--red)}
+.pts{display:inline-block;margin-top:14px;font:700 16px Inter,Arial,sans-serif;color:var(--blued);background:var(--lime);border-radius:999px;padding:4px 12px;visibility:hidden}
+.pts.on{visibility:visible}
+
+/* phone */
+.phone{width:340px;max-width:100%;background:var(--ink);border-radius:46px;padding:12px;box-shadow:0 30px 60px -30px rgba(6,80,236,.45)}
+.scr{background:#fff;border-radius:36px;min-height:620px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 6px;font:700 14px Inter,Arial,sans-serif}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:var(--ink);border-radius:14px}
+.app{padding:12px 18px 20px;flex:1;display:flex;flex-direction:column;gap:12px}
+.apph{font:700 19px Inter,Arial,sans-serif;padding-bottom:8px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+<img src="img/cybersafe-logo.png" alt="CyberSafe Foundation">
+<div class="shield" aria-live="polite"><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1 28 6v10c0 9-6 15-13 17C8 31 2 25 2 16V6z" fill="var(--blue)"/><path d="M9 17l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Shield</span><div class="meter"><i id="meter"></i></div><span id="pts">0</span></div>
+</header>
+
+<!-- HERO -->
+<style>
+.hero{background:var(--blue)!important;color:#fff;overflow:hidden}
+.hero .lead{color:#dbe5ff}
+.hero .tag{background:rgba(255,255,255,.16);color:#fff}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.go{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:14px;background:var(--lime);color:var(--ink);font:700 19px Inter,Arial,sans-serif;text-decoration:none}
+.stat{margin-top:36px;display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.1);border-radius:20px;padding:18px 22px;max-width:520px}
+.stat b{font:800 54px/1 Montserrat,Arial,sans-serif;color:var(--lime);white-space:nowrap}
+.homes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:6px}
+.homes span{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:30px}
+</style>
+<section class="lv hero">
+<div class="wrap grid">
+<div>
+<span class="tag">Cybersecurity for beginners · 20 minutes</span>
+<h1>Can you survive a day <em>online?</em></h1>
+<p class="lead">Seven moments. One phone. Earn your shield.</p>
+<div class="stat"><b>6 in 10</b><span>data breaches involve a human.<br><span style="font-size:15px;opacity:.8">Verizon Data Breach Investigations Report, 2025</span></span></div>
+<div style="margin-top:30px"><a class="go" href="#l1">Unlock the phone</a></div>
+</div>
+<div class="phone" aria-hidden="true"><div class="scr" style="background:#0b1020"><div class="notch"></div><div class="sb" style="color:#fff"><span>06:58</span><span>●●● 4G</span></div>
+<div class="app" style="justify-content:center;align-items:center;color:#fff;gap:22px">
+<p style="font:800 64px Montserrat,Arial,sans-serif">06:58</p><p style="opacity:.7;margin-top:-18px">Monday</p>
+<svg viewBox="0 0 60 70" width="70"><rect x="8" y="30" width="44" height="36" rx="8" fill="var(--blue)"/><path d="M18 30V20a12 12 0 0 1 24 0v10" fill="none" stroke="#fff" stroke-width="6"/><circle cx="30" cy="46" r="5" fill="#fff"/></svg>
+<p style="font-weight:600">Your day starts now</p>
+</div></div></div>
+</div>
+</section>
+
+<!-- L1 PASSWORD -->
+<style>
+.pw input{width:100%;font:600 18px Inter,Arial,sans-serif;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.bars i{height:8px;border-radius:4px;background:var(--line)}
+.crack{background:var(--bg);border-radius:14px;padding:14px;text-align:center}.crack b{display:block;font:800 26px Montserrat,Arial,sans-serif}
+.try{display:flex;flex-wrap:wrap;gap:8px}.try button{min-height:40px;padding:6px 12px;font-size:15px;border-radius:10px}
+</style>
+<section class="lv" id="l1">
+<div class="wrap grid">
+<div>
+<span class="tag">07:00 · Level 1</span>
+<h2>Make a password a hacker hates.</h2>
+<p class="lead">Type one on the phone. Watch the timer.</p>
+<p class="small" style="margin-top:14px">Tip: three random words beat one clever word.</p>
+<p class="small" style="margin-top:6px">Practice only. Don’t type a real password.</p>
+<span class="pts" id="p1">+15 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>07:00</span><span>●●● 4G</span></div>
+<div class="app pw">
+<p class="apph">Create account</p>
+<label for="pw" class="small">New password</label>
+<input id="pw" type="text" autocomplete="off" spellcheck="false" placeholder="Type here">
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="crack" aria-live="polite"><span class="small">Time to crack (rough guess)</span><b id="ct">—</b><span id="cl" class="small"></span></div>
+<p class="small">Or try one:</p>
+<div class="try"><button class="ghost" data-pw="password123">password123</button><button class="ghost" data-pw="Tessa2024!">Tessa2024!</button><button class="ghost" data-pw="mango-taxi-cloud-river">mango-taxi-cloud-river</button></div>
+</div></div></div>
+</div>
+</section>
+
+<!-- L2 INBOX -->
+<style>
+.msg{border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.msg .from{font-weight:700;font-size:15px}.msg .txt{font-size:15px;line-height:1.4;margin-top:2px}
+.msg .act{display:flex;gap:8px;margin-top:10px}.msg .act button{flex:1;min-height:38px;padding:4px;font-size:15px;border-radius:10px}
+.msg.done{opacity:.95}.msg .res{font-size:14px;font-weight:600;margin-top:8px}
+</style>
+<section class="lv" id="l2">
+<div class="wrap grid">
+<div>
+<span class="tag">09:00 · Level 2</span>
+<h2>Scam or safe?</h2>
+<p class="lead">Four new messages. Sort them.</p>
+<p class="fb" id="f2" aria-live="polite"></p>
+<span class="pts" id="p2">+20 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>09:00</span><span>●●● 4G</span></div>
+<div class="app" id="inbox"><p class="apph">Messages</p></div></div></div>
+</div>
+</section>
+
+<!-- L3 RED FLAGS -->
+<style>
+.mail{font-size:15px;line-height:1.45;display:flex;flex-direction:column;gap:10px}
+.flag{background:none;border:2px dashed transparent;color:inherit;font:inherit;text-align:left;padding:4px 6px;border-radius:8px;min-height:0;cursor:pointer}
+.flag:hover{border-color:var(--line)}
+.flag.hit{border:2px solid var(--red);background:#ffe9e9}
+.flag.hit::after{content:" 🚩"}
+.fl{display:block;width:100%;padding:12px;border-radius:10px;background:var(--blue);color:#fff;text-align:center;font-weight:700}
+</style>
+<section class="lv" id="l3">
+<div class="wrap grid">
+<div>
+<span class="tag">11:00 · Level 3</span>
+<h2>Find the 4 red flags.</h2>
+<p class="lead">Tap anything that looks wrong.</p>
+<p class="fb" id="f3" aria-live="polite">0 of 4 found</p>
+<span class="pts" id="p3">+20 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>11:00</span><span>●●● 4G</span></div>
+<div class="app mail">
+<p class="apph">Inbox</p>
+<button class="flag" data-f="From: Bank Support &lt;security@bank-verify-alerts.co&gt;. A real bank uses its own domain.">From: Bank Support<br><span class="small">security@bank-verify-alerts.co</span></button>
+<p style="font-weight:700">Account suspended</p>
+<p>Dear customer,</p>
+<button class="flag" data-f="Urgency. Scammers rush you so you don’t stop to think.">Your account will be CLOSED in 2 hours!</button>
+<button class="flag" data-f="Real banks never ask for your PIN or password.">Reply with your PIN to keep it open.</button>
+<button class="flag fl" data-f="The link doesn’t go to your bank. Never tap links in unexpected messages.">Verify now ›</button>
+<p class="small" style="margin-top:auto">Generic greeting? That’s a clue too.</p>
+</div></div></div>
+</div>
+</section>
+
+<!-- L4 2-STEP -->
+<style>
+.tg{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:14px;padding:14px;font-weight:600;font-size:16px}
+.sw{width:56px;height:32px;border-radius:16px;background:#c5cbe0;position:relative;border:0;padding:0;min-height:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .25s}
+.sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]::after{left:27px}
+.code{background:var(--ink);color:#fff;border-radius:14px;padding:12px;font-size:15px}
+.code b{font:800 24px Montserrat,Arial,sans-serif;letter-spacing:.2em;color:var(--lime)}
+.opts{display:grid;gap:8px}.opts button{font-size:15px;min-height:42px;text-align:left;border-radius:10px;background:#fff;color:var(--ink);border:2px solid var(--line)}
+.opts button.right{border-color:var(--green);background:#e6f6ec}.opts button.wrong{border-color:var(--red);background:#ffe9e9}
+</style>
+<section class="lv" id="l4">
+<div class="wrap grid">
+<div>
+<span class="tag">13:00 · Level 4</span>
+<h2>Add a second lock.</h2>
+<p class="lead">Switch on 2-step verification. Then answer the text.</p>
+<p class="fb" id="f4" aria-live="polite"></p>
+<span class="pts" id="p4">+15 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>13:00</span><span>●●● 4G</span></div>
+<div class="app">
+<p class="apph">Security settings</p>
+<div class="tg"><span>2-step verification</span><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="2-step verification"></button></div>
+<div id="l4b" style="display:none;flex-direction:column;gap:10px">
+<div class="code">Text from unknown number:<br>“Hi! I sent my code to you by mistake. Please send it back 🙏”<br><b>482 913</b></div>
+<div class="opts" id="o4">
+<button data-k="0">Send it. They seem nice.</button>
+<button data-k="1">Don’t share it. Change my password.</button>
+<button data-k="2">Ignore it. Do nothing.</button>
+</div>
+</div>
+</div></div></div>
+</div>
+</section>
+
+<!-- L5 WIFI -->
+<style>
+.wifi{display:grid;gap:8px}
+.wifi div{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:12px;padding:12px;font-weight:600;font-size:16px}
+</style>
+<section class="lv" id="l5">
+<div class="wrap grid">
+<div>
+<span class="tag">15:00 · Level 5</span>
+<h2>Free café Wi-Fi.</h2>
+<p class="lead">You need to send money. What’s the safest move?</p>
+<p class="fb" id="f5" aria-live="polite"></p>
+<span class="pts" id="p5">+10 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>15:00</span><span>●●● 4G</span></div>
+<div class="app">
+<p class="apph">Wi-Fi</p>
+<div class="wifi"><div>☕ Java_Free_WiFi<span class="small">Open</span></div><div>☕ Java Free WiFi 2<span class="small">Open</span></div></div>
+<p class="small">Which one is real? You can’t tell.</p>
+<div class="opts" id="o5">
+<button data-k="0">Join the stronger Wi-Fi and send it.</button>
+<button data-k="1">Switch to mobile data, then send it.</button>
+<button data-k="2">Ask the stranger next to me to help.</button>
+</div>
+</div></div></div>
+</div>
+</section>
+
+<!-- L6 UPDATE -->
+<style>
+.note{background:var(--bg);border-radius:18px;padding:16px;display:grid;gap:8px;font-size:16px}
+.note b{font-size:17px}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--green);transition:width 1.2s}
+</style>
+<section class="lv" id="l6">
+<div class="wrap grid">
+<div>
+<span class="tag">17:00 · Level 6</span>
+<h2>Update now, or later?</h2>
+<p class="lead">Updates fix holes hackers already know about.</p>
+<p class="fb" id="f6" aria-live="polite"></p>
+<span class="pts" id="p6">+10 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>17:00</span><span>●●● 4G</span></div>
+<div class="app" style="justify-content:center">
+<div class="note"><b>Software update</b>Security fixes for your phone.<div class="prog"><i id="upg"></i></div>
+<div style="display:flex;gap:8px"><button class="ghost" id="later" style="flex:1;font-size:15px">Later</button><button id="now" style="flex:1;font-size:15px">Update tonight</button></div></div>
+</div></div></div>
+</div>
+</section>
+
+<!-- L7 OVERSHARE -->
+<style>
+.post{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.post .hd{display:flex;gap:10px;align-items:center;padding:10px}
+.post .av{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.post .pic{background:#e3ebff;padding:14px}
+.ticket{background:#fff;border-radius:10px;padding:10px;display:grid;gap:4px;font-size:13px;border:1.5px dashed var(--blue)}
+</style>
+<section class="lv" id="l7">
+<div class="wrap grid">
+<div>
+<span class="tag">20:00 · Level 7</span>
+<h2>Post it? Spot 3 risks first.</h2>
+<p class="lead">Tap what a stranger could use.</p>
+<p class="fb" id="f7" aria-live="polite">0 of 3 found</p>
+<span class="pts" id="p7">+10 shield</span>
+</div>
+<div class="phone"><div class="scr"><div class="notch"></div><div class="sb"><span>20:00</span><span>●●● 4G</span></div>
+<div class="app">
+<p class="apph">New post</p>
+<div class="post">
+<div class="hd"><span class="av">T</span><b>you</b><span class="small">· Public 🌍</span></div>
+<div style="padding:0 10px 10px">
+<button class="flag" data-o="Announcing an empty house tells burglars when to come.">Off for 2 weeks! House is empty 😂</button>
+</div>
+<div class="pic">
+<div class="ticket"><b>BOARDING PASS</b>
+<button class="flag" data-o="Boarding passes have codes with your booking details. Never post them." style="font-size:13px">Booking ref: K7XQ2P · Seat 14A</button>
+<button class="flag" data-o="Full date of birth helps scammers pretend to be you." style="font-size:13px">Passenger DOB: 14 Mar 1994</button>
+</div>
+</div>
+</div>
+</div></div></div>
+</div>
+</section>
+
+<!-- END -->
+<style>
+.end{background:var(--ink)!important;color:#fff}
+.end h2 em{font-style:normal;color:var(--lime)}
+.badge{width:220px;height:250px;margin:0 auto}
+.habits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.habits label{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border-radius:12px;padding:12px 14px;font-size:17px;cursor:pointer;min-height:48px}
+.habits input{width:22px;height:22px;accent-color:var(--lime)}
+@media(max-width:700px){.habits{grid-template-columns:1fr}}
+footer{padding:26px max(5vw,16px);font-size:15px;color:var(--soft);background:#fff}
+</style>
+<section class="lv end" id="end">
+<div class="wrap grid">
+<div>
+<span class="tag" style="background:rgba(255,255,255,.12);color:#fff">21:00 · Day complete</span>
+<h2>You survived. <em id="rank">Shield up.</em></h2>
+<p class="lead" style="color:#c9d3ea" id="endmsg">Your shield score is 0 of 100.</p>
+<div class="habits" id="habits"></div>
+<p style="margin-top:10px;font-size:15px;color:#9aa6c2">Tick the habits you’ll start this week.</p>
+</div>
+<svg class="badge" viewBox="0 0 220 250" role="img" aria-label="Shield badge">
+<path d="M110 8 206 44v74c0 66-44 110-96 124C58 228 14 184 14 118V44z" fill="var(--blue)"/>
+<path d="M110 30 186 58v60c0 52-34 88-76 100-42-12-76-48-76-100V58z" fill="none" stroke="var(--lime)" stroke-width="4"/>
+<text x="110" y="122" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="56" fill="#fff" id="bscore">0</text>
+<text x="110" y="156" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="16" fill="var(--lime)">SHIELD SCORE</text>
+</svg>
+</div>
+</section>
+<footer><div class="wrap">Instructional design sample by Tessa Angelika Mmaitsi for CyberSafe Foundation · tessaangelika.com · Practice scenarios only. Names and messages are made up.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let score=0;const got={};
+function award(k,n){if(got[k])return;got[k]=1;score+=n;$('#pts').textContent=score;$('#meter').style.width=score+'%';$('#p'+k).classList.add('on');
+$('#bscore').textContent=score;$('#endmsg').textContent='Your shield score is '+score+' of 100.';$('#rank').textContent=score>=90?'Shield up.':score>=60?'Nearly there.':'Keep practising.'}
+
+/* L1 password */
+const common=['password','123456','qwerty','letmein','admin','welcome','iloveyou','abc123','111111'];
+function crack(p){if(!p)return null;let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^a-zA-Z0-9]/.test(p))pool+=33;
+let bits=p.length*Math.log2(pool||1);const low=p.toLowerCase();
+if(common.some(c=>low.includes(c)))bits=Math.min(bits,12);
+if(/(19|20)\d\d/.test(p)&&p.length<12)bits=Math.min(bits,30);
+const secs=Math.pow(2,bits)/1e10;return secs}
+function label(s){if(s<1)return['Instantly',0];if(s<3600)return['Minutes',0];if(s<86400*30)return['Days',1];if(s<86400*365*100)return['Years',2];return['Centuries',3]}
+function setPw(v){const s=crack(v);const bars=$$('.bars i');if(s===null){$('#ct').textContent='—';$('#cl').textContent='';bars.forEach(b=>b.style.background='');return}
+const [t,lv]=label(s);$('#ct').textContent=t;const col=['var(--red)','#f59f00','#7cc243','var(--green)'][lv];$('#ct').style.color=col;
+bars.forEach((b,i)=>b.style.background=i<=lv?col:'');$('#cl').textContent=['Too easy to guess.','Getting there. Make it longer.','Strong.','Very strong. Nice.'][lv];if(lv>=3)award(1,15)}
+$('#pw').addEventListener('input',e=>setPw(e.target.value));
+$$('[data-pw]').forEach(b=>b.addEventListener('click',()=>{$('#pw').value=b.dataset.pw;setPw(b.dataset.pw)}));
+
+/* L2 inbox */
+const msgs=[['Mobile Money','Your account is BLOCKED. Verify your PIN now: bit.ly/mm-verify',1,'Scam. Urgent, a short link, and asks for your PIN.'],['Mum','Running late. Will call you at 6 ❤️',0,'Safe. Known contact, no link, no request.'],['PROMO WINNER','Congrats! You won $5,000. Pay a $20 fee to claim.',1,'Scam. Real prizes never ask you to pay.'],['Your Bank','Your November statement is ready. Open the bank app to view.',0,'Safe. No link. It sends you to the app you already trust.']];
+let right2=0,done2=0;
+$('#inbox').insertAdjacentHTML('beforeend',msgs.map((m,i)=>'<div class="msg" id="m'+i+'"><div class="from">'+m[0]+'</div><div class="txt">'+m[1]+'</div><div class="act"><button class="ghost" data-i="'+i+'" data-v="1">Scam</button><button class="ghost" data-i="'+i+'" data-v="0">Safe</button></div></div>').join(''));
+$$('#inbox .act button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,m=msgs[i],ok=+b.dataset.v===m[2];const box=$('#m'+i);
+box.querySelector('.act').remove();box.insertAdjacentHTML('beforeend','<div class="res '+(ok?'ok':'no')+'">'+(ok?'✓ ':'✗ ')+m[3]+'</div>');box.style.borderColor=m[2]?'var(--red)':'var(--green)';
+done2++;if(ok)right2++;$('#f2').className='fb '+(right2===done2?'ok':'');$('#f2').textContent=right2+' of '+done2+' correct'+(done2===4?(right2===4?'. Perfect.':'. Read the tips.'):'');
+if(done2===4)award(2,right2*5)}));
+
+/* L3 red flags */
+let f3=0;
+$$('#l3 .flag').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('hit'))return;b.classList.add('hit');f3++;$('#f3').className='fb ok';$('#f3').textContent=f3+' of 4 found. '+b.dataset.f;if(f3===4){award(3,20)}}));
+
+/* L4 2-step */
+const sw=$('#sw');sw.addEventListener('click',()=>{const on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on);
+if(on){$('#l4b').style.display='flex';$('#f4').className='fb ok';$('#f4').textContent='Second lock on. Now a text arrives…'}});
+const o4=['Never. That code lets them into your account.','Yes. Someone has your password. Change it now.','Better than sending it, but change your password too.'];
+choose('#o4',1,o4,'#f4',4,15);
+/* L5 wifi */
+choose('#o5',1,['Fake hotspots can copy names. Avoid public Wi-Fi for money.','Yes. Mobile data is much safer for money and logins.','Never hand your phone or details to strangers.'],'#f5',5,10);
+function choose(box,right,fb,out,k,n){$$(box+' button').forEach(b=>b.addEventListener('click',()=>{const j=+b.dataset.k;if(got[k])return;
+b.classList.add(j===right?'right':'wrong');$(out).className='fb '+(j===right?'ok':'no');$(out).textContent=fb[j];if(j===right)award(k,n)}))}
+
+/* L6 update */
+$('#now').addEventListener('click',()=>{$('#upg').style.width='100%';$('#f6').className='fb ok';$('#f6').textContent='Smart. Plug in, update overnight, wake up safer.';award(6,10)});
+$('#later').addEventListener('click',()=>{if(got[6])return;$('#f6').className='fb no';$('#f6').textContent='“Later” often means never. Those holes stay open.'});
+
+/* L7 overshare */
+let f7=0;
+$$('#l7 .flag').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('hit'))return;b.classList.add('hit');f7++;$('#f7').className='fb ok';$('#f7').textContent=f7+' of 3 found. '+b.dataset.o;if(f7===3)award(7,10)}));
+
+/* habits */
+const hb=['Long passphrases','2-step on every account','Pause before tapping links','Mobile data for money','Update when asked','Think before posting'];
+let hs={};try{hs=JSON.parse(localStorage.getItem('cs-habits')||'{}')}catch(e){}
+$('#habits').innerHTML=hb.map((t,i)=>'<label><input type="checkbox" id="h'+i+'" '+(hs[i]?'checked':'')+'>'+t+'</label>').join('');
+$$('#habits input').forEach((c,i)=>c.addEventListener('change',()=>{hs[i]=c.checked;try{localStorage.setItem('cs-habits',JSON.stringify(hs))}catch(e){}}));
+}
+</script>
+</body>
+</html>
