@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Earth ambassador training</title>
+<meta name="claude:search" content="An interactive retail training module for brand ambassadors selling a ribbed terry bath collection in-store. Learners explore a robe with hotspots, flip product cards, practise a sales conversation with branching choices, order booth setup steps and sort care instructions. Calm, warm neutral design with lifestyle photography and champagne gold accents, like a premium home brand course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8f5f0,#17130f);--ink:light-dark(#241c17,#efe8de);--soft:light-dark(#5e554c,#bcb2a5);--card:light-dark(#fffdf9,#211b16);--line:light-dark(#e2d8ca,#3b322a);--sand:light-dark(#efe7db,#221c17);--sage:#8a6a3b;--sagel:light-dark(#f3ece1,#2a221b);--gold:#d6b679;--esp:#241c17;--ok:light-dark(#2f6a3c,#8fd3a0);--bad:light-dark(#a33a22,#ff9e86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.02;margin:0}
+h2{font-size:clamp(42px,6vw,64px)}h3{font-size:32px}
+p{margin:0}.band{padding:clamp(56px,8vw,112px) max(5vw,16px);position:relative}.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:22px;color:var(--soft);max-width:60ch;margin-top:14px}.note{font-size:16px;color:var(--soft)}
+.eb{font-size:16px;font-weight:600;letter-spacing:.08em;color:var(--sage);margin-bottom:14px}
+button{font:600 18px Inter,Arial,sans-serif;cursor:pointer;min-height:48px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 24px}
+button.ghost{background:transparent;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;font:600 18px Inter,Arial,sans-serif;min-height:48px;border-radius:999px;background:var(--esp);color:#efe8de;border:1.5px solid var(--gold);padding:10px 26px;text-decoration:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+a{color:var(--sage)}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<!-- HERO -->
+<style>
+.hero{background:var(--sand);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(58px,8.5vw,112px);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chips span{border:1.5px solid var(--ink);padding:6px 16px;border-radius:999px;font-size:16px;font-weight:500}
+.hero .go{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.heroimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+<div class="wrap">
+<div>
+<p class="eb">Brand ambassador training · Ribbed Terry Bath Collection</p>
+<h1>Sell the feeling, not the towel.</h1>
+<p class="lead">In about 20 minutes you’ll learn the collection, practise a real customer conversation and set up your booth, ready for your first in-store shift.</p>
+<div class="chips"><span>Explore a robe</span><span>Product cards</span><span>Role-play a sale</span><span>Booth setup</span><span>Quiz</span></div>
+<div class="go"><a class="btn" href="#objectives">Start training</a></div>
+</div>
+<img class="heroimg" src="img/hero.jpg" alt="Folded ribbed terry towels in sand, white and grey with a sand towel draped over them, beside a soap pump, candle and plant">
+</div>
+</header>
+
+<!-- OBJECTIVES + VIDEO -->
+<style>
+.obj .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.olist{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.olist li{display:grid;grid-template-columns:30px 1fr;gap:12px;font-size:20px}
+.box{width:28px;height:28px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700;margin-top:2px}
+.box.done{background:var(--gold);border-color:var(--gold);color:#241c17}
+.vid{display:flex;gap:20px;align-items:center;padding:26px;border-radius:20px;background:var(--esp);color:#efe8de;text-decoration:none}
+.play{flex:none;width:72px;height:72px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+@media(max-width:860px){.obj .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band obj" id="objectives">
+<div class="wrap">
+<div>
+<p class="eb">Learning objectives</p>
+<h2>By the end, you’ll be able to</h2>
+<ul class="olist">
+<li><span class="box" data-o="0"></span><span><b>Present</b> the Ribbed Terry Bath Collection.</span></li>
+<li><span class="box" data-o="1"></span><span><b>Communicate</b> key features and benefits clearly.</span></li>
+<li><span class="box" data-o="2"></span><span><b>Connect</b> with customers and handle their questions.</span></li>
+<li><span class="box" data-o="3"></span><span><b>Set up</b> a booth that looks premium.</span></li>
+<li><span class="box" data-o="4"></span><span><b>Drive</b> purchase decisions in-store.</span></li>
+</ul>
+<p class="note" style="margin-top:14px">Circles fill in as you complete each part.</p>
+</div>
+<div>
+<a class="vid" href="https://drive.google.com/file/d/1v4igSkUidjalBkiueyrQ486G0L93VYvk/view?usp=sharing">
+<span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#241c17"/></svg></span>
+<span><b style="font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;display:block;line-height:1.15">Watch first: welcome to Cozy Earth</b><span style="font-size:17px;opacity:.8">A short introduction to the brand and what you’ll be selling.</span></span>
+</a>
+<div style="margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px" id="about"></div>
+</div>
+</div>
+</section>
+
+<!-- ROBE HOTSPOTS -->
+<style>
+.robe{background:var(--esp);color:#efe8de}.robe .lead{color:#cfc4b6}.robe .eb{color:var(--gold)}
+.hot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:34px;align-items:center}
+.stage{position:relative;border-radius:24px;max-width:520px;justify-self:center;width:100%}
+.pin{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid #fffdf9;background:var(--gold);color:#241c17;font:700 18px Inter;padding:0;display:grid;place-items:center;animation:pulse 2.2s infinite}
+.pin.seen{background:#fffdf9;animation:none}.pin[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,182,121,.8)}70%{box-shadow:0 0 0 16px rgba(214,182,121,0)}100%{box-shadow:0 0 0 0 rgba(214,182,121,0)}}
+.panel{background:var(--card);color:var(--ink);border-radius:24px;padding:32px;min-height:300px}
+.panel h3{font-size:34px}.panel p{margin-top:12px;font-size:20px}
+.say{margin-top:18px;background:var(--sagel);border-left:3px solid var(--gold);border-radius:16px;padding:16px 20px;font-style:italic}
+@media(max-width:860px){.hot{grid-template-columns:1fr}}
+</style>
+<section class="band robe" id="robe">
+<div class="wrap">
+<p class="eb">Product training</p>
+<h2>Get to know the robe</h2>
+<p class="lead">The Bath Robe is the bestseller. Tap each marker to discover a feature, and a line you can say to customers. <span id="hotcount">0 of 6 explored.</span></p>
+<div class="hot">
+<div class="stage" id="stage">
+<img src="img/robe.jpg" alt="A pink ribbed terry bath robe with a shawl collar, tie waist and two front pockets, hanging on a hanger" style="width:100%;display:block;border-radius:16px">
+</div>
+<div class="panel" id="panel" aria-live="polite"><h3>Tap a marker</h3><p>Each one shows a feature of the robe and how to talk about it.</p></div>
+</div>
+</div>
+</section>
+
+<!-- COLLECTION FLIP CARDS -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.flip{perspective:1000px;height:380px;background:none;border:0;padding:0;color:inherit;text-align:left;border-radius:20px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:26px;display:flex;flex-direction:column}
+.front{background:var(--card);border:1.5px solid var(--line);padding:0;overflow:hidden}.front img{width:100%;height:220px;object-fit:cover;display:block}.front h3,.front .note{padding:0 22px}.front .note{padding-bottom:20px}
+.front h3{margin-top:auto}.back{background:var(--esp);color:#efe8de;transform:rotateY(180deg);gap:10px;font-size:19px;font-weight:500}
+.price{color:var(--gold);font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;line-height:1}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(70%,300px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:8px}.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="collection">
+<div class="wrap">
+<p class="eb">The collection</p>
+<h2>Five pieces, five reasons to buy</h2>
+<p class="lead">Tap each card to see the price, the item number and who it’s perfect for.</p>
+<div class="cards" id="cards"></div>
+<p class="note" style="margin-top:14px"><span id="flipcount">0 of 5 cards flipped.</span> Prices and Costco item numbers as given in the training brief.</p>
+<div class="gal" aria-label="Lifestyle photos of the towels in different colours">
+<img src="img/c-cream.jpg" alt="Cream ribbed towels"><img src="img/c-pink.jpg" alt="Pink ribbed towels"><img src="img/c-blue.jpg" alt="Light blue ribbed towels"><img src="img/c-white.jpg" alt="White ribbed towels"><img src="img/c-mustard.jpg" alt="Mustard, white and charcoal towels"><img src="img/c-jewel.jpg" alt="Navy, red, cream and green towels">
+</div>
+<p class="note" style="margin-top:10px">Lifestyle imagery. Show customers how the textures look in a real bathroom.</p>
+</div>
+</section>
+
+<!-- PRICE POSITIONING -->
+<style>
+.pp{background:var(--esp);color:#efe8de}.pp .lead{color:#cfc4b6}
+.choose{display:grid;gap:12px;margin-top:28px;max-width:900px}
+.opt{text-align:left;font-weight:500;border-radius:16px;background:transparent;color:inherit;border:1.5px solid #6e6255;padding:16px 20px}
+.opt.right{border-color:#8fd3a0;background:rgba(143,211,160,.12)}.opt.wrong{border-color:#ff9e86;background:rgba(255,158,134,.1)}
+.fb{margin-top:16px;font-size:20px;min-height:32px}
+.anchors{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.anchors span{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:8px 16px;font-size:17px;font-weight:600}
+</style>
+<section class="band pp" id="price">
+<div class="wrap">
+<p class="eb" style="color:var(--gold)">Positioning the price</p>
+<h2>A customer asks, “How much is the robe?”</h2>
+<p class="lead">Which answer sells the value, not just the number?</p>
+<div class="choose" id="ppq"></div>
+<p class="fb" id="ppfb" aria-live="polite"></p>
+<div class="anchors"><span>Fabric quality</span><span>Durability warranty</span><span>Long-term softness</span><span>Responsible sourcing</span></div>
+<p class="note" style="margin-top:10px;color:#cfc4b6">Anchor the price to one of these four.</p>
+</div>
+</section>
+
+<!-- ROLE PLAY -->
+<style>
+.rp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;margin-top:34px;align-items:start}
+.steps{display:grid;gap:10px}.step{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-weight:600}
+.step i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:16px}
+.step.now{border-color:var(--gold);background:var(--card)}.step.done i{background:var(--gold);color:#241c17}
+.chat{background:var(--card);border-radius:24px;padding:24px;min-height:420px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:14px 18px;border-radius:18px;font-size:19px}
+.cust{background:var(--sand);align-self:flex-start;border-bottom-left-radius:4px}
+.you{background:var(--esp);color:#efe8de;align-self:flex-end;border-bottom-right-radius:4px}
+.coach{font-size:17px;padding:10px 14px;border-left:4px solid var(--sage);color:var(--soft)}
+.picks{display:grid;gap:10px;margin-top:auto;padding-top:12px}
+.picks button{text-align:left;font-weight:500;border-radius:14px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+@media(max-width:860px){.rp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="roleplay" style="background:var(--sand)">
+<div class="wrap">
+<p class="eb">Simple sales approach</p>
+<h2>Role-play: your first customer</h2>
+<p class="lead">Follow the four-step conversation model. Choose what you’d say at each step and get coaching as you go.</p>
+<div class="rp">
+<div class="steps" id="steps"></div>
+<div class="chat" id="chat" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<!-- BOOTH ORDER -->
+<style>
+.order{display:grid;gap:10px;margin-top:30px;max-width:900px}
+.orow{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.orow b{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;text-align:center}.orow.right{border-color:var(--ok)}.orow.wrong{border-color:var(--bad)}
+.mv{display:flex;gap:6px}.mv button{min-height:44px;width:44px;padding:0;border-radius:12px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-size:18px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.tipbox{margin-top:26px;max-width:900px;background:var(--sagel);border-radius:16px;padding:18px 22px}
+</style>
+<section class="band" id="booth">
+<div class="wrap">
+<p class="eb">Booth and product setup</p>
+<h2>Build the clothing rack</h2>
+<p class="lead">The steps are scrambled. Use the arrows to put them in the right order, then check.</p>
+<div class="order" id="order"></div>
+<div class="bar"><button id="ocheck">Check the order</button><p id="omsg" aria-live="polite" style="font-weight:600"></p></div>
+<div class="tipbox"><b>Steaming:</b> hang the Bath Wrap on a pant hanger and steam front and back. Clip the Hair Towel at its widest part, then steam front and back.</div>
+</div>
+</section>
+
+<!-- CARE SORT -->
+<style>
+.care{background:var(--sagel)}
+.sort{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.pool,.bin{border-radius:20px;padding:16px;min-height:220px;display:grid;gap:10px;align-content:start}
+.pool{border:2px dashed var(--sage)}.bin{background:var(--card)}.bin.over{outline:3px solid var(--sage)}
+.bin h3{font-size:26px}
+.chip{background:var(--bg);border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;font-size:18px;cursor:grab;user-select:none}
+.chip.sel{background:var(--ink);color:var(--bg)}.chip.right{border-color:var(--ok)}.chip.wrong{border-color:var(--bad)}
+.chip small{display:block;font-weight:700;font-size:16px;margin-top:4px}
+@media(max-width:860px){.sort{grid-template-columns:1fr}}
+</style>
+<section class="band care" id="care">
+<div class="wrap">
+<p class="eb">Care instructions</p>
+<h2>Do or don’t?</h2>
+<p class="lead">Customers will ask how to care for their towels. Drag each tip into the right column. On a phone, tap a tip, then tap a column.</p>
+<div class="sort">
+<div class="pool" id="cpool" aria-label="Care tips to sort"></div>
+<div class="bin" data-b="do" tabindex="0" role="button" aria-label="Drop into Do"><h3>Do</h3></div>
+<div class="bin" data-b="dont" tabindex="0" role="button" aria-label="Drop into Don’t"><h3>Don’t</h3></div>
+</div>
+<div class="bar"><button id="ccheck">Check</button><button class="ghost" id="creset">Start again</button><p id="cmsg" aria-live="polite" style="font-weight:600"></p></div>
+</div>
+</section>
+
+<!-- FAQ TRUE/FALSE -->
+<style>
+.tf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.tfc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.tfc p.tq{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;line-height:1.2}
+.tfb{display:flex;gap:10px}.tfb button{flex:1;border-radius:14px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.tfc .a{font-size:18px}
+@media(max-width:760px){.tf{grid-template-columns:1fr}}
+</style>
+<section class="band" id="faq">
+<div class="wrap">
+<p class="eb">Confidence builder</p>
+<h2>True or false? Customer FAQs</h2>
+<p class="lead">These are the questions you’ll hear most. Decide, then read the answer you’ll give.</p>
+<div class="tf" id="tf"></div>
+</div>
+</section>
+
+<!-- TIP BAND -->
+<style>.tip{background:var(--esp) url(img/spa.jpg) center/cover;color:#efe8de}.tip::before{content:"";position:absolute;inset:0;background:rgba(36,28,23,.84)}.tip .wrap{position:relative}.tip p.qt{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(34px,5vw,60px);line-height:1.1;max-width:24ch}</style>
+<section class="band tip" id="tip">
+<div class="wrap">
+<p class="eb" style="color:var(--gold)">Ambassador tip</p>
+<p class="qt">Wrinkled product means reduced luxury. A crisp display is a premium brand experience.</p>
+<p style="margin-top:18px;font-size:21px;opacity:.85">Customers buy what they see and feel, so always present at your best.</p>
+</div>
+</section>
+
+<!-- QUIZ -->
+<style>
+.qs{display:grid;gap:20px;margin-top:28px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px}
+.q h3{font-size:26px;font-family:Inter;font-weight:600}.qo{display:grid;gap:10px;margin-top:14px}
+.qo button{text-align:left;font-weight:500;border-radius:14px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.qo button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.qo button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+</style>
+<section class="band" id="quiz" style="background:var(--sand)">
+<div class="wrap">
+<p class="eb">Knowledge check</p>
+<h2>Ready for the floor?</h2>
+<div class="qs" id="qs"></div>
+<p id="score" style="font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;margin-top:22px" aria-live="polite"></p>
+</div>
+</section>
+
+<!-- DONE -->
+<style>
+.done{background:var(--esp);color:#efe8de}.done h2{color:var(--gold)}
+.done .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.done .grid div{border-top:1px solid var(--gold);padding-top:14px}.done .grid b{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:500;display:block}
+textarea{width:100%;min-height:110px;font:18px Inter;padding:14px;border-radius:14px;border:1.5px solid var(--gold);background:rgba(255,255,255,.06);color:#efe8de;margin-top:8px}
+textarea::placeholder{color:rgba(255,255,255,.75)}
+@media(max-width:860px){.done .grid{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);font-size:16px;color:var(--soft)}
+</style>
+<section class="band done" id="done">
+<div class="wrap">
+<p style="font-weight:600;opacity:.9">Training complete</p>
+<h2 style="font-size:clamp(46px,7vw,84px)">You’re ready to deliver life-changing luxury.</h2>
+<div class="grid">
+<div><b>Know your product</b><p>Features, prices and care, ready to answer anything.</p></div>
+<div><b>Connect authentically</b><p>Engage, discover, educate, then close without pressure.</p></div>
+<div><b>Anchor the value</b><p>Fabric, warranty, softness and responsible sourcing.</p></div>
+</div>
+<label for="commit" style="display:block;margin-top:36px;font-weight:600">My opening line for my first customer:</label>
+<textarea id="commit" placeholder="For example: Have you ever tried bamboo towels before?"></textarea>
+<p style="font-size:16px;opacity:.85;margin-top:6px">Saved in this browser only. Questions? Reach out to your team lead.</p>
+</div>
+</section>
+<footer><div class="wrap">Instructional design sample by Tessa Angelika Mmaitsi · <a href="https://tessaangelika.com">tessaangelika.com</a> · Product details from the Cozy Earth ambassador training brief</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function tick(i){const b=$('.box[data-o="'+i+'"]');if(b&&!b.classList.contains('done')){b.classList.add('done');b.textContent='✓'}}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+/* about */
+const about=[['Life-changing luxury','Thousands of 5-star reviews and celebrity fans.'],['Bamboo leader','A world leader in responsibly sourced bamboo textiles.'],['Home sanctuary','Products that help people relax and recharge.'],['Premium quality','Every product is backed by a warranty.']];
+$('#about').innerHTML=about.map(a=>'<div style="background:var(--sagel);border-radius:16px;padding:16px 18px"><b style="font-family:Cormorant Garamond,Georgia,serif;font-size:22px;font-weight:500;display:block">'+a[0]+'</b><span style="font-size:17px">'+a[1]+'</span></div>').join('');
+
+/* robe hotspots */
+const spots=[
+{x:36,y:24,t:'Cloud-like ribbed texture',b:'Soft terry with a subtle ribbed finish that looks and feels like a spa robe.',s:'“Feel this. It’s like wearing a cloud.”'},
+{x:49,y:42,t:'Adjustable tie waist',b:'The tie lets every customer choose their own fit, snug or relaxed.',s:'“The tie waist means it fits you, not the other way round.”'},
+{x:34,y:74,t:'Two roomy front pockets',b:'Deep pockets for a phone, tissues or skincare on the way to the bath.',s:'“Two big pockets, so your phone comes with you.”'},
+{x:49,y:11,t:'Interior hanging loop',b:'A loop inside the collar makes it easy to hang on a hook after use.',s:'“There’s a loop inside, so it hangs neatly on any hook.”'},
+{x:78,y:36,t:'Softer after every wash',b:'The bamboo-based fabric gets softer and more absorbent after the first few washes.',s:'“Unlike most robes, this one gets softer the more you wash it.”'},
+{x:52,y:88,t:'Warranty included',b:'Warrantied against pilling, abnormal rips, tears and defects.',s:'“It won’t pill, and it’s backed by a warranty.”'}];
+const seen=new Set();
+$('#stage').insertAdjacentHTML('beforeend',spots.map((s,i)=>'<button class="pin" style="left:'+s.x+'%;top:'+s.y+'%" data-s="'+i+'" aria-pressed="false" aria-label="'+s.t+'">'+(i+1)+'</button>').join(''));
+$$('.pin').forEach(p=>p.addEventListener('click',()=>{const s=spots[p.dataset.s];$$('.pin').forEach(x=>x.setAttribute('aria-pressed','false'));p.setAttribute('aria-pressed','true');p.classList.add('seen');seen.add(p.dataset.s);
+$('#panel').innerHTML='<p class="eb">Feature '+(+p.dataset.s+1)+' of 6</p><h3>'+s.t+'</h3><p>'+s.b+'</p><p class="say"><b style="font-style:normal">Say it:</b> '+s.s+'</p>';$('#hotcount').textContent=seen.size+' of 6 explored.';if(seen.size===6)tick(0)}));
+
+/* product cards */
+const pimg={towels:'towel-set',sheet:'bath-sheet',robe:'robes-stack',wrap:'bath-wrap',hair:'hair-towel'};
+const prods=[['towels','Bath Towel Set (8 pack)','$149.99','1957138','Most popular value item. Perfect for families and first-time buyers.'],['sheet','Bath Sheet Set','$89.99','1957139','Extra-large luxury wrap for people who love to be fully covered.'],['robe','Bath Robe','$89.99','1957141','The bestselling comfort piece, and a great gift.'],['wrap','Bath Wrap','$49.99','1957140','Lightweight and versatile, easy to throw on after a shower.'],['hair','Terry Hair Towel','$29.99','1957142','Gentle on hair fibres. An easy add-on at checkout.']];
+const fl=new Set();
+$('#cards').innerHTML=prods.map((p,i)=>'<button class="flip" data-i="'+i+'" aria-pressed="false" aria-label="'+p[1]+'. Flip card"><div class="in"><div class="face front"><img src="img/'+pimg[p[0]]+'.jpg" alt=""><h3>'+p[1]+'</h3><p class="note">Tap to flip</p></div><div class="face back"><span class="price">'+p[2]+'</span><span style="opacity:.85">Costco item '+p[3]+'</span><p style="margin-top:auto">'+p[4]+'</p></div></div></button>').join('');
+$$('.flip').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);fl.add(b.dataset.i);$('#flipcount').textContent=fl.size+' of 5 cards flipped.';if(fl.size===5)tick(1)}));
+
+/* price positioning */
+const ppo=[['“It’s $89.99.”',0,'That’s just the number. The customer has nothing to weigh it against.'],['“For under $90, you’re getting a spa-level robe made from responsibly sourced bamboo, and it gets softer after every wash.”',1,'Yes. You anchored the price to quality, sourcing and long-term softness.'],['“It’s a bit pricey, but it’s on sale soon.”',0,'Never apologise for the price, and don’t promise sales you can’t confirm.']];
+$('#ppq').innerHTML=ppo.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o[0]+'</button>').join('');
+let ppd=false;$$('#ppq .opt').forEach(b=>b.addEventListener('click',()=>{if(ppd)return;ppd=true;const o=ppo[b.dataset.i];$$('#ppq .opt').forEach((x,k)=>{if(ppo[k][1])x.classList.add('right');else if(x===b)x.classList.add('wrong')});const f=$('#ppfb');f.style.color=o[1]?'#8fd3a0':'#ff9e86';f.textContent=(o[1]?'Great choice. ':'Not quite. ')+o[2]}));
+
+/* role play */
+const stepsN=['Engage','Discover','Educate','Close'];
+const rp=[
+{c:'Hi. I’m just browsing, really.',o:[['“Have you ever tried bamboo towels before?”',1,'A light, open question. No pressure, and it starts a real conversation.'],['“Can I help you find anything?”',0,'Too easy to answer “no thanks”. Ask something they’ll want to answer.'],['“These are on special. You should buy them.”',0,'Too pushy for the first line. Engage before you sell.']]},
+{c:'No, I haven’t. My towels at home are fine, I guess.',o:[['“What do you look for in a bath towel, softness or absorbency?”',1,'Now you know what matters to them, so you can tailor everything you say next.'],['“Yours are probably wearing out.”',0,'Never criticise what they own. Discover what they value instead.'],['“Let me show you the price list.”',0,'Too early for prices. Find their priority first.']]},
+{c:'Softness, definitely. Mine get scratchy after a while.',o:[['“These are made from bamboo, so they get softer and more absorbent after every wash, and they’re warrantied against pilling.”',1,'You linked their problem, scratchy towels, to the exact benefit that solves it.'],['“Bamboo is a type of grass that grows really fast.”',0,'True, but it doesn’t answer their need. Lead with the benefit they care about.'],['“All towels get scratchy eventually.”',0,'That talks them out of buying. Show how this one is different.']]},
+{c:'Oh, that sounds nice. I’m not sure where I’d start though.',o:[['“Most members love starting with the robe or the towel set. Which feels right for you?”',1,'A natural close. You offer two easy choices instead of a yes or no.'],['“So, are you buying or not?”',0,'Too pushy. Make the decision feel easy, not forced.'],['“Take your time and maybe come back later.”',0,'You’ve lost the moment. Guide them to a simple next step.']]}];
+let st=0;
+function steps(){$('#steps').innerHTML=stepsN.map((n,i)=>'<div class="step '+(i<st?'done':'')+(i===st?' now':'')+'"><i>'+(i<st?'✓':i+1)+'</i>'+n+'</div>').join('')}
+function turn(){steps();const t=rp[st];$('#chat').insertAdjacentHTML('beforeend','<p class="msg cust">'+t.c+'</p>');
+const pk=document.createElement('div');pk.className='picks';pk.innerHTML=t.o.map((o,i)=>'<button data-i="'+i+'">'+o[0]+'</button>').join('');$('#chat').appendChild(pk);
+pk.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const o=t.o[b.dataset.i];
+if(o[1]){pk.remove();$('#chat').insertAdjacentHTML('beforeend','<p class="msg you">'+o[0]+'</p><p class="coach"><b>'+stepsN[st]+':</b> '+o[2]+'</p>');st++;if(st<rp.length)turn();else{steps();$('#chat').insertAdjacentHTML('beforeend','<p class="msg cust">I’ll take the robe!</p><p class="coach"><b>Sale made.</b> Practise this flow before every shift until it feels natural.</p>');tick(2)}}
+else{b.disabled=true;b.style.borderColor='var(--bad)';b.insertAdjacentHTML('beforeend','<span style="display:block;font-size:16px;color:var(--bad);margin-top:4px">'+o[2]+'</span>')}}))}
+turn();
+
+/* booth order */
+const ost=['Secure metal disks to the underside of the wooden base with four screws.','Hand-screw the shortest metal pipes into the attached disks.','Attach metal disks to the short pipes to create stable feet. Adjust for balance.','Build the rack bar: secure disks to the next-shortest bars and add the joiner coupling.','Attach the third-longest pipe to the top coupling and fasten the other end with an elbow joint.','Connect the longest pipe to the elbow joints to make a U shape with disks at both ends.','Attach the U shape to the wooden base with four screws per disk. Don’t fully tighten until aligned.','Check for minimal wobble once everything is fastened.'];
+let ord=[2,0,5,1,7,3,6,4];
+function drawO(){$('#order').innerHTML=ord.map((k,i)=>'<div class="orow" data-k="'+k+'"><b>'+(i+1)+'</b><span>'+ost[k]+'</span><span class="mv"><button aria-label="Move up" data-d="-1" data-i="'+i+'">↑</button><button aria-label="Move down" data-d="1" data-i="'+i+'">↓</button></span></div>').join('');
+$$('#order .mv button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,j=i+ +b.dataset.d;if(j<0||j>=ord.length)return;[ord[i],ord[j]]=[ord[j],ord[i]];drawO();$('#omsg').textContent=''}))}
+drawO();
+$('#ocheck').addEventListener('click',()=>{let n=0;$$('#order .orow').forEach((r,i)=>{const ok=+r.dataset.k===i;r.classList.toggle('right',ok);r.classList.toggle('wrong',!ok);if(ok)n++});$('#omsg').textContent=n===8?'Perfect. Your rack is built and steady.':n+' of 8 in the right place. Move the red ones and check again.';if(n===8)tick(3)});
+
+/* care sort */
+const care=[['Wash before first use','do'],['Machine wash warm with similar colours','do'],['Use colour-safe detergent','do'],['Tumble dry on low heat','do'],['Use bleach on stains','dont'],['Use lots of fabric softener','dont'],['Use skincare with benzoyl peroxide on coloured towels','dont']];
+let sel=null;
+function buildC(){const order=[4,0,5,2,6,1,3];$('#cpool').innerHTML=order.map(i=>'<div class="chip" draggable="true" tabindex="0" role="button" data-k="'+i+'">'+care[i][0]+'</div>').join('');$$('.bin .chip').forEach(c=>c.remove());$('#cmsg').textContent='';bindC()}
+function place(c,z){c.classList.remove('sel','right','wrong');c.querySelector('small')?.remove();z.appendChild(c);sel=null}
+function bindC(){$$('.chip').forEach(c=>{c.addEventListener('dragstart',e=>e.dataTransfer.setData('text',c.dataset.k));const pick=()=>{$$('.chip').forEach(x=>x.classList.remove('sel'));sel=c;c.classList.add('sel')};c.addEventListener('click',e=>{e.stopPropagation();pick()});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})})}
+$$('.bin,#cpool').forEach(z=>{z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');const c=$('.chip[data-k="'+e.dataTransfer.getData('text')+'"]');if(c)place(c,z)});const put=()=>{if(sel)place(sel,z)};z.addEventListener('click',put);z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();put()}})});
+$('#ccheck').addEventListener('click',()=>{let n=0,p=0;$$('.bin .chip').forEach(c=>{p++;const ok=care[c.dataset.k][1]===c.parentElement.dataset.b;c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok);c.querySelector('small')?.remove();c.insertAdjacentHTML('beforeend','<small style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Correct':'Try the other column')+'</small>');if(ok)n++});$('#cmsg').textContent=p<7?'Sort all seven tips first. '+n+' correct so far.':(n===7?'All correct. Share these with every customer.':n+' of 7 correct. Move the ones marked and check again.')});
+$('#creset').addEventListener('click',buildC);buildC();
+
+/* true false */
+const tf=[['You can use bleach on Cozy Earth towels.',false,'Bleach can discolour the bamboo fibres and permanently damage the fabric.'],['Skincare with benzoyl peroxide can bleach the fabric.',true,'If customers use these products, recommend white towels.'],['Cozy Earth towels and robes pill over time.',false,'All towels, robes, wraps and bedding are warrantied against pilling, abnormal rips, tears and defects.'],['The towels get softer after washing.',true,'They become softer and more absorbent after the first few washes.'],['Cozy Earth can monogram or embroider towels.',false,'Customisation like embroidery isn’t currently offered.'],['Cozy Earth avoids harmful dyes.',true,'It only uses responsible dyeing practices when dye is needed.']];
+let tfn=0;
+$('#tf').innerHTML=tf.map((t,i)=>'<div class="tfc"><p class="tq">'+t[0]+'</p><div class="tfb"><button data-i="'+i+'" data-v="1">True</button><button data-i="'+i+'" data-v="0">False</button></div><p class="a" id="tfa'+i+'" aria-live="polite"></p></div>').join('');
+$$('.tfb button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i,t=tf[i],a=$('#tfa'+i);if(a.textContent)return;const ok=(b.dataset.v==='1')===t[1];b.style.borderColor=ok?'var(--ok)':'var(--bad)';a.style.color=ok?'var(--ok)':'var(--bad)';a.textContent=(ok?'Correct. ':'Not quite. It’s '+(t[1]?'true':'false')+'. ')+t[2];tfn++}));
+
+/* quiz */
+const qs=[['A customer says the price is high. What should you do?',['Apologise and mention it might go on sale','Anchor the price to quality, warranty, softness or sourcing','Suggest a cheaper brand','Change the subject'],1,'Anchoring value helps the customer see what they’re really paying for.'],['Which step of the conversation model finds out what matters most to the customer?',['Engage','Discover','Educate','Close'],1,'Discover is where you ask about their priorities, like softness or absorbency.'],['A customer asks if they can bleach the robe. You say:',['Yes, on a gentle cycle','Only on white robes','No, bleach damages the bamboo fibres','Yes, but rinse it twice'],2,'Bleach discolours and permanently damages bamboo fibres.']];
+const ans={};
+$('#qs').innerHTML=qs.map((q,i)=>'<div class="q"><h3>'+(i+1)+'. '+q[0]+'</h3><div class="qo">'+q[1].map((o,j)=>'<button data-q="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+'</div><p class="fb" id="qf'+i+'" aria-live="polite"></p></div>').join('');
+$$('.qo button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.q,j=+b.dataset.j,q=qs[i];if(ans[i]!==undefined)return;ans[i]=j;$$('.qo button[data-q="'+i+'"]').forEach(x=>{const k=+x.dataset.j;if(k===q[2])x.classList.add('right');else if(k===j)x.classList.add('wrong')});const ok=j===q[2],f=$('#qf'+i);f.style.color=ok?'var(--ok)':'var(--bad)';f.textContent=(ok?'Correct. ':'Not quite. The answer is '+String.fromCharCode(65+q[2])+'. ')+q[3];if(Object.keys(ans).length===3){$('#score').textContent='You scored '+qs.filter((q,k)=>ans[k]===q[2]).length+' of 3.';tick(4)}}));
+
+const t=$('#commit');t.value=store.get('ce-commit')||'';t.addEventListener('input',()=>store.set('ce-commit',t.value));
+}
+</script>
+</body>
+</html>
