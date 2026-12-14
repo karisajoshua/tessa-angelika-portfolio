@@ -183,3 +183,27 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline-color
 .courseViewerBody p{margin:0;text-align:center;text-transform:capitalize}
 .courseViewerBody a{color:#f0cfd3}
 @media(max-width:520px){.courseShowcase{padding-left:16px;padding-right:16px}.courseFeatureStage{padding:10px}.courseFeatureMeta{gap:8px}.courseControls{gap:4px}.courseBrowserBar{padding:7px 9px}.courseViewerBody img{max-height:62dvh}}
+
+/* Accessible action hierarchy and restrained entrance motion */
+.caseActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0 30px}
+a.actionButton,button.actionButton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;box-sizing:border-box;padding:12px 20px;border-radius:8px;border:1px solid #9d8086;font:600 14px/1.35 Inter,system-ui,sans-serif;text-decoration:none!important;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;max-width:100%}
+a.actionPrimary{background:#d8b4b8!important;color:#201719!important;border-color:#d8b4b8!important}
+a.actionPrimary:hover{background:#eed4d7!important;color:#201719!important}
+a.actionSecondary{background:transparent!important;color:#f3dce0!important;border-color:#9d8086!important}
+a.actionSecondary:hover{background:#38292e!important;color:#fff!important}
+.caseOutcome a.actionSecondary{color:#211719!important;border-color:#775d63!important}
+.caseOutcome a.actionSecondary:hover{background:#f2e3e5!important}
+.actionButton:active,.courseControls button:active,.courseComplete button:active{transform:scale(.98)}
+.filters button,.caseBack,.caseHome,.contactLink{min-height:44px;box-sizing:border-box}
+.projectAction{opacity:1!important;transform:none!important}
+.courseControls button,.courseComplete button,.courseViewer button{transition:background .2s,border-color .2s,transform .2s}
+.courseViewer button:disabled{opacity:.45;cursor:not-allowed}
+.courseViewerBody header{position:static!important;min-height:44px;padding:0!important}
+@keyframes portfolioEnter{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero>*,.caseHero>*,#demos .project{animation:portfolioEnter .55s cubic-bezier(.22,.61,.36,1) both}
+.hero h1,.caseHero h1{animation-delay:.04s}
+.heroBottom,.caseActions{animation-delay:.08s}
+.caseHero>img{animation-delay:.12s}
+.courseViewer[open]{animation:portfolioEnter .24s ease-out both}
+@media(max-width:520px){.caseActions{align-items:stretch;flex-direction:column}.caseActions .actionButton{width:100%}.courseFeatureMeta{flex-wrap:wrap}.courseComplete button{width:100%}}
+@media(prefers-reduced-motion:reduce){.hero>*,.caseHero>*,#demos .project,.courseViewer[open]{animation:none!important}.actionButton,.courseControls button,.courseComplete button{transition:none!important}}
