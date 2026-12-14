@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or rendered?</title>
+<meta name="claude:search" content="An adaptive e-learning experience on deepfakes and AI voice-cloning scams. A short diagnostic with confidence ratings sets a personal route, then learners reveal a real deepfake video-call case, survive a timed voice-note scam simulation, take a confidence-weighted real-or-fake check with a calibration chart, and generate a family safe phrase. Dark mauve, coral rose, gold and lavender design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--mauve:#2e1a2b;--mauve2:#3f2640;--mauve3:#563457;--rose:#e9767d;--gold:#e0b25a;--lav:#cbb9ec;--cream:#fbf6f1;--ink:#2e1a2b;--soft:#6e5a6c;--line:#e8dde3;--ok:#5fbf8f;--bad:#e9767d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.6 Poppins,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(52px,8vw,104px)}h2{font-size:clamp(36px,5vw,58px)}h3{font-size:24px}
+h1 em,h2 em{font-style:italic;color:var(--rose)}
+p{margin:0}
+button{font:500 17px Poppins,Arial,sans-serif;cursor:pointer;min-height:48px;border-radius:999px;border:2px solid var(--rose);background:var(--rose);color:#fff;padding:10px 24px}
+button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sec{padding:clamp(60px,8vw,110px) max(5vw,16px)}
+.dark{background:var(--mauve);color:#f5ecf3}.dark .lead{color:#d9c8d8}
+.wrap{max-width:1120px;margin:0 auto}
+.kick{font:600 15px Poppins,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:14px}
+.dark .kick{color:var(--gold)}
+.lead{font-size:21px;color:var(--soft);margin-top:14px;max-width:46ch}
+.small{font-size:15px;color:var(--soft)}.dark .small{color:#b9a6b8}
+.fb{margin-top:14px;font-weight:500;min-height:28px}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:26px}
+.dark .card{background:var(--mauve2);border-color:var(--mauve3)}
+/* top */
+.top{position:sticky;top:0;z-index:40;background:rgba(46,26,43,.96);color:#f5ecf3;display:flex;align-items:center;gap:18px;padding:10px max(4vw,16px)}
+.top b{font:600 18px Lora,Georgia,serif}
+.route{display:flex;gap:6px;flex:1;justify-content:flex-end;align-items:center}
+.route i{width:28px;height:6px;border-radius:3px;background:var(--mauve3)}
+.route i.done{background:var(--gold)}.route i.skip{background:repeating-linear-gradient(90deg,var(--mauve3) 0 4px,transparent 4px 8px)}
+.route span{font-size:13px;color:#b9a6b8;margin-right:6px}
+@media(max-width:600px){.route span{display:none}.route i{width:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top"><b>Real or rendered?</b><div class="route" aria-hidden="true"><span id="rname">Your route</span><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<!-- REFRESHER (spaced practice) -->
+<div id="refresh" class="sec" style="display:none;background:var(--gold);padding:28px max(5vw,16px)">
+<div class="wrap" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+<p style="font:600 22px Lora,Georgia,serif">Welcome back. 60-second refresher: what’s your first move when a loved one calls in a panic asking for money?</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" style="color:var(--ink)" data-rf="0">Send it fast</button><button style="background:var(--ink);border-color:var(--ink)" data-rf="1">Hang up, call back</button></div>
+<p id="rffb" class="fb" style="width:100%"></p>
+</div></div>
+
+<!-- HERO -->
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero svg{width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.feat span{border:1.5px solid var(--mauve3);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--lav)}
+</style>
+<section class="sec dark hero">
+<div class="wrap">
+<div>
+<p class="kick">AI safety · Personal project · 15 minutes</p>
+<h1>Real or <em>rendered?</em></h1>
+<p class="lead">Faces and voices can be faked now. Good habits can’t.</p>
+<div class="feat"><span>Adapts to you</span><span>Live simulation</span><span>Confidence scoring</span><span>Spaced refresher</span></div>
+<div style="margin-top:30px"><a href="#diag" style="display:inline-flex;align-items:center;min-height:52px;padding:10px 28px;border-radius:999px;background:var(--rose);color:#fff;text-decoration:none;font-weight:500">Find my route</a></div>
+</div>
+<svg viewBox="0 0 460 420" role="img" aria-label="A face split in two: one half drawn as a real face, the other as a wireframe made of dots and lines">
+<circle cx="230" cy="210" r="186" fill="var(--mauve2)"/>
+<path d="M230 70c-66 0-112 52-112 122 0 84 48 150 112 150z" fill="var(--rose)"/>
+<path d="M190 176c8-8 22-8 30 0" stroke="var(--mauve)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M196 272c14 10 26 12 34 12" stroke="var(--mauve)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M230 70c66 0 112 52 112 122 0 84-48 150-112 150" fill="none" stroke="var(--lav)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g fill="var(--lav)"><circle cx="270" cy="120" r="5"/><circle cx="312" cy="160" r="5"/><circle cx="326" cy="214" r="5"/><circle cx="300" cy="280" r="5"/><circle cx="256" cy="322" r="5"/><circle cx="268" cy="182" r="6"/><circle cx="262" cy="276" r="5"/><circle cx="290" cy="232" r="5"/></g>
+<g stroke="var(--lav)" stroke-width="1.6" opacity=".7"><path d="M270 120 312 160 268 182 270 120M312 160 326 214 290 232 268 182M326 214 300 280 262 276 290 232M300 280 256 322 262 276"/><path d="M230 120 270 120M230 182 268 182M230 232 290 232M230 276 262 276"/></g>
+<line x1="230" y1="40" x2="230" y2="380" stroke="var(--gold)" stroke-width="3"/>
+<g font-family="Poppins" font-size="15" font-weight="600"><text x="120" y="398" fill="var(--rose)">REAL</text><text x="292" y="398" fill="var(--lav)">RENDERED</text></g>
+</svg>
+</div>
+</section>
+
+<!-- DIAGNOSTIC -->
+<style>
+.dq{display:grid;gap:16px;margin-top:28px}
+.dq .card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.tf{display:flex;gap:8px}.tf button{flex:1;min-height:44px;padding:6px 10px;font-size:16px;background:#fff;color:var(--ink);border-color:var(--line)}
+.tf button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.conf{display:flex;gap:6px;margin-top:8px}.conf button{flex:1;min-height:38px;padding:4px 6px;font-size:14px;background:#fff;color:var(--soft);border:1.5px solid var(--line)}
+.conf button[aria-pressed=true]{background:var(--lav);color:var(--ink);border-color:var(--lav)}
+.result{margin-top:26px;display:none}
+.result.on{display:block}
+.rmap{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.rmap span{border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500;background:var(--gold);color:var(--ink)}
+.rmap span.sk{background:transparent;border:1.5px dashed var(--soft);color:var(--soft);text-decoration:line-through}
+@media(max-width:760px){.dq .card{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="diag">
+<div class="wrap">
+<p class="kick">Step 1 · 60 seconds</p>
+<h2>What do you <em>already</em> know?</h2>
+<p class="lead">True or false. Then say how sure you are. Your answers set your route.</p>
+<div class="dq" id="dq"></div>
+<button id="dgo" style="margin-top:22px" disabled>Build my route</button>
+<div class="result card" id="dres" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- HOW IT'S MADE -->
+<style>
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.steps3 .card{text-align:center}
+.steps3 svg{width:84px;height:84px;margin:0 auto 10px;display:block}
+.steps3 b{font:600 26px Lora,Georgia,serif;display:block}
+.skipnote{display:none;margin-top:18px;border:1.5px dashed var(--mauve3);border-radius:16px;padding:14px 18px}
+.skipnote.on{display:block}
+@media(max-width:760px){.steps3{grid-template-columns:1fr}}
+</style>
+<section class="sec dark" id="how">
+<div class="wrap">
+<p class="kick">Step 2 · How a fake is made</p>
+<h2>Three steps. Minutes, <em>not months.</em></h2>
+<p class="skipnote small" id="howskip">You already know this, so your route skips it. Read on if you like.</p>
+<div class="steps3">
+<div class="card"><svg viewBox="0 0 84 84"><rect x="14" y="18" width="56" height="40" rx="6" fill="none" stroke="var(--lav)" stroke-width="4"/><path d="M36 30l14 8-14 8z" fill="var(--gold)"/><path d="M30 66h24" stroke="var(--lav)" stroke-width="4" stroke-linecap="round"/></svg><b>Collect</b><span class="small">Public videos and voice notes.</span></div>
+<div class="card"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="26" fill="none" stroke="var(--lav)" stroke-width="4" stroke-dasharray="3 7"/><path d="M28 44c6-10 10 10 14 0s8 10 14 0" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round"/></svg><b>Clone</b><span class="small">AI learns the face and voice.</span></div>
+<div class="card"><svg viewBox="0 0 84 84"><path d="M22 18h14l6 16-9 6a34 34 0 0 0 15 15l6-9 16 6v14c0 3-3 6-6 6C40 72 12 44 12 24c0-3 3-6 6-6z" fill="var(--rose)"/></svg><b>Call</b><span class="small">Urgency does the rest.</span></div>
+</div>
+</div>
+</section>
+
+<!-- CASE: ARUP -->
+<style>
+.call{background:#140b13;border-radius:22px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px;max-width:760px}
+.tile{aspect-ratio:16/10;border-radius:14px;background:var(--mauve2);border:0;color:#f5ecf3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:500 16px Poppins,Arial,sans-serif;position:relative;cursor:pointer;min-height:0;padding:8px}
+.tile .face{width:62px;height:62px;border-radius:50%;background:var(--mauve3);display:grid;place-items:center;font:600 22px Lora,Georgia,serif}
+.tile.fake{background:repeating-linear-gradient(0deg,#3f2640 0 3px,#4a2d4b 3px 6px)}
+.tile.fake .face{background:transparent;border:2px dashed var(--lav)}
+.tile .ai{position:absolute;top:10px;right:10px;background:var(--rose);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;display:none}
+.tile.fake .ai{display:block}
+.tile.you{cursor:default}
+.bigs{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}.bigs b{display:block;font:600 46px/1 Lora,Georgia,serif;color:var(--rose)}
+</style>
+<section class="sec" id="case">
+<div class="wrap">
+<p class="kick">Step 3 · A real case</p>
+<h2>Everyone on this call was <em>fake.</em></h2>
+<p class="lead">A finance worker joined a video call with his “CFO” and colleagues. Tap each face.</p>
+<div class="call" id="call">
+<button class="tile" data-t="CFO"><span class="ai">AI-generated</span><span class="face">C</span>“CFO”</button>
+<button class="tile" data-t="Colleague"><span class="ai">AI-generated</span><span class="face">K</span>Colleague</button>
+<button class="tile" data-t="Colleague"><span class="ai">AI-generated</span><span class="face">M</span>Colleague</button>
+<div class="tile you" aria-label="The employee, the only real person"><span class="face" style="background:var(--gold);color:var(--ink)">You</span>The only real person</div>
+</div>
+<div class="bigs hidden" id="bigs" style="display:none"><div><b>$25.6M</b><span class="small">sent</span></div><div><b>15</b><span class="small">transfers</span></div><div><b>0</b><span class="small">real colleagues</span></div></div>
+<p class="small" style="margin-top:16px">Arup, Hong Kong office, 2024. Reported by CNN and Hong Kong police.</p>
+</div>
+</section>
+
+<!-- SIMULATION -->
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:center;margin-top:10px}
+.ph{background:#140b13;border-radius:42px;padding:12px;width:100%;max-width:380px}
+.ps{background:#f3eaf1;border-radius:32px;min-height:560px;display:flex;flex-direction:column;overflow:hidden}
+.ph-top{background:var(--mauve);color:#fff;padding:18px 18px 14px;display:flex;align-items:center;gap:12px}
+.ph-top .av{width:42px;height:42px;border-radius:50%;background:var(--rose);display:grid;place-items:center;font-weight:600}
+.chat{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.vn{align-self:flex-start;background:#fff;border-radius:18px 18px 18px 6px;padding:10px 14px;max-width:86%;font-size:15px;color:var(--ink)}
+.vn .wave{display:flex;gap:3px;align-items:center;height:22px;margin-bottom:4px}.vn .wave i{width:3px;border-radius:2px;background:var(--rose)}
+.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 6px 18px;padding:10px 14px;max-width:86%;font-size:15px}
+.timer{display:flex;align-items:center;gap:10px;margin-top:20px}
+.tbar{flex:1;height:10px;border-radius:5px;background:var(--mauve3);overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--rose);transition:width 1s linear}
+.sopts{display:grid;gap:10px;margin-top:18px}
+.sopts button{text-align:left;border-radius:16px;background:transparent;color:#f5ecf3;border:2px solid var(--mauve3)}
+.sopts button:hover:not(:disabled){border-color:var(--gold)}
+.outc{margin-top:16px;border-radius:16px;padding:16px 18px;display:none}
+.outc.on{display:block}
+@media(max-width:900px){.sim{grid-template-columns:1fr;justify-items:center}.sim>div:first-child{justify-self:stretch}}
+</style>
+<section class="sec dark" id="sim">
+<div class="wrap">
+<p class="kick">Step 4 · Live simulation</p>
+<div class="sim">
+<div>
+<h2>Your phone buzzes. <em>It’s Mum.</em></h2>
+<p class="lead">Scammers rely on panic. You have 30 seconds.</p>
+<button id="simgo" style="margin-top:22px">Play the voice notes</button>
+<div class="timer" id="timerw" style="display:none"><span id="tnum" style="font:600 26px Lora,Georgia,serif;width:46px">30</span><div class="tbar"><i id="tbar"></i></div></div>
+<div class="sopts" id="sopts" style="display:none">
+<button data-o="0">Send the money now. She’s scared.</button>
+<button data-o="1">Ask for our family safe phrase.</button>
+<button data-o="2">Hang up. Call Mum on her saved number.</button>
+</div>
+<div class="outc" id="outc" aria-live="polite"></div>
+</div>
+<div class="ph" aria-hidden="true"><div class="ps">
+<div class="ph-top"><span class="av">M</span><div><b>Mum</b><br><span style="font-size:13px;opacity:.75">Unknown number</span></div></div>
+<div class="chat" id="chat"></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<!-- CALIBRATION -->
+<style>
+.cq{display:grid;gap:14px;margin-top:28px}
+.cq .card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center}
+.cq .msgq{font-size:18px}
+.cq .row2{display:grid;gap:8px}
+.calib{margin-top:26px;display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.calib.on{display:grid}
+.chart{display:flex;align-items:flex-end;gap:26px;height:200px;padding:0 10px;border-bottom:2px solid var(--line)}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font-size:14px;color:var(--soft)}
+.chart i{display:block;width:100%;border-radius:10px 10px 0 0;transition:height .8s}
+@media(max-width:760px){.cq .card,.calib.on{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="calib">
+<div class="wrap">
+<p class="kick">Step 5 · Confidence check</p>
+<h2>Scam or genuine? <em>How sure?</em></h2>
+<p class="lead">Being sure and wrong costs more than being unsure. Just like real life.</p>
+<div class="cq" id="cq"></div>
+<div class="calib card" id="cres" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- SAFE PHRASE -->
+<style>
+.phrase{font:600 clamp(30px,4.6vw,52px)/1.15 Lora,Georgia,serif;color:var(--gold);margin:22px 0 18px;min-height:60px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.rules .card b{display:block;font:600 22px Lora,Georgia,serif;color:var(--lav);margin-bottom:4px}
+@media(max-width:760px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="sec dark" id="phrase">
+<div class="wrap">
+<p class="kick">Step 6 · Your defence</p>
+<h2>Make your family <em>safe phrase.</em></h2>
+<p class="lead">The FBI recommends a secret word or phrase only your family knows. Generate one.</p>
+<p class="phrase" id="phr" aria-live="polite">Tap generate</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button id="gen">Generate</button><button class="ghost" id="cpy">Copy</button></div>
+<div class="rules">
+<div class="card"><b>Share in person</b><span class="small">Never by text or email.</span></div>
+<div class="card"><b>Let them say it</b><span class="small">Don’t say it first.</span></div>
+<div class="card"><b>Keep it offline</b><span class="small">Nothing from social media.</span></div>
+</div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<style>
+.prof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.prof .card b{display:block;font:600 34px/1.1 Lora,Georgia,serif;color:var(--rose);margin-top:4px}
+.mantra{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.mantra span{background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font:600 20px Lora,Georgia,serif}
+@media(max-width:760px){.prof{grid-template-columns:1fr}}
+footer{background:var(--mauve);color:#b9a6b8;padding:26px max(5vw,16px);font-size:15px}
+</style>
+<section class="sec" id="profile">
+<div class="wrap">
+<p class="kick">Your learning profile</p>
+<h2>Trust, but <em>verify.</em></h2>
+<div class="prof">
+<div class="card"><span class="small">Route</span><b id="pr1">Not set</b></div>
+<div class="card"><span class="small">Simulation</span><b id="pr2">Not played</b></div>
+<div class="card"><span class="small">Calibration</span><b id="pr3">Not taken</b></div>
+</div>
+<div class="mantra"><span>Pause</span><span>Verify</span><span>Call back</span></div>
+<div class="card" style="margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span>Come back in 3 days for a 60-second refresher. It helps the habit stick.</span><button id="remind" class="ghost" style="color:var(--rose)">Remind me here</button></div>
+<p id="remfb" class="small" style="margin-top:8px"></p>
+</div>
+</section>
+<footer><div class="wrap">A personal project by Tessa Angelika Mmaitsi · Learning Designer and Cybersecurity Practitioner · tessaangelika.com<br>Scenarios are made up for practice. Case facts: CNN, Hong Kong police (2024). Safe phrase guidance: FBI.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const segs=$$('.route i');function seg(i,c){segs[i].classList.add(c||'done')}
+
+/* spaced refresher */
+const back=+store.get('rr-remind')||0;
+if(back&&Date.now()-back>=3*864e5){$('#refresh').style.display='block'}
+$$('[data-rf]').forEach(b=>b.addEventListener('click',()=>{const ok=b.dataset.rf==='1';$('#rffb').textContent=ok?'Yes. Hang up and call their saved number. The habit is sticking.':'Pause. Panic is the scammer’s tool. Hang up and call back.';if(ok)store.set('rr-remind','')}));
+$('#remind').addEventListener('click',()=>{store.set('rr-remind',String(Date.now()));$('#remfb').textContent='Saved. Open this page again in 3 days and a refresher will be waiting.'});
+
+/* diagnostic */
+const dq=[['A voice can be cloned from a short audio clip.',1],['Deepfake calls only target big companies.',0],['If the caller ID shows Mum’s name, it must be her.',0]];
+const da={},dc={};
+$('#dq').innerHTML=dq.map((q,i)=>'<div class="card"><p style="font-size:19px">'+q[0]+'</p><div><div class="tf"><button data-i="'+i+'" data-v="1" aria-pressed="false">True</button><button data-i="'+i+'" data-v="0" aria-pressed="false">False</button></div><div class="conf"><button data-c="'+i+'" data-v="2" aria-pressed="false">Sure</button><button data-c="'+i+'" data-v="1" aria-pressed="false">Unsure</button><button data-c="'+i+'" data-v="0" aria-pressed="false">Guessing</button></div></div></div>').join('');
+function readyD(){$('#dgo').disabled=!(Object.keys(da).length===3&&Object.keys(dc).length===3)}
+$$('#dq .tf button').forEach(b=>b.addEventListener('click',()=>{$$('#dq .tf button[data-i="'+b.dataset.i+'"]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');da[b.dataset.i]=+b.dataset.v;readyD()}));
+$$('#dq .conf button').forEach(b=>b.addEventListener('click',()=>{$$('#dq .conf button[data-c="'+b.dataset.c+'"]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');dc[b.dataset.c]=+b.dataset.v;readyD()}));
+let route='';
+$('#dgo').addEventListener('click',()=>{const right=dq.filter((q,i)=>da[i]===q[1]).length;const sure=Object.values(dc).filter(v=>v===2).length;
+const fast=right===3&&sure>=2;route=fast?'Fast track':'Full route';
+$('#dres').innerHTML='<h3>'+(fast?'You know the basics. Fast track it is.':'Full route. We’ll build it step by step.')+'</h3><p class="small" style="margin-top:6px">'+right+' of 3 correct · '+sure+' answered “sure”</p><div class="rmap"><span>Diagnose</span><span class="'+(fast?'sk':'')+'">How it’s made</span><span>Real case</span><span>Simulation</span><span>Confidence check</span><span>Safe phrase</span></div>'+(right<3?'<p class="small" style="margin-top:10px">'+dq.map((q,i)=>da[i]!==q[1]?('“'+q[0]+'” is '+(q[1]?'true':'false')+'.'):'').filter(Boolean).join(' ')+'</p>':'');
+$('#dres').classList.add('on');$('#rname').textContent=route;seg(0);
+if(fast){seg(1,'skip');$('#howskip').classList.add('on')}else seg(1);$('#pr1').textContent=route});
+
+/* case reveal */
+let faked=0;
+$$('#call .tile[data-t]').forEach(t=>t.addEventListener('click',()=>{if(t.classList.contains('fake'))return;t.classList.add('fake');faked++;if(faked===3){$('#bigs').style.display='flex';seg(2)}}));
+
+/* simulation */
+const notes=['Baby, it’s me. I’ve been in an accident.','The police say I must pay a fine now or they’ll hold me.','Please send 50,000 to this number. Don’t tell anyone. Hurry!'];
+let tick=null,left=30,simDone=false;
+function wave(){let h='';for(let i=0;i<22;i++)h+='<i style="height:'+(6+Math.round(Math.abs(Math.sin(i*1.7))*16))+'px"></i>';return '<div class="wave">'+h+'</div>'}
+$('#simgo').addEventListener('click',()=>{$('#simgo').style.display='none';const c=$('#chat');c.innerHTML='';
+notes.forEach((n,i)=>setTimeout(()=>{c.insertAdjacentHTML('beforeend','<div class="vn">'+wave()+'<span style="font-size:13px;color:var(--soft)">Voice note · transcript</span><br>'+n+'</div>')},i*700));
+setTimeout(()=>{$('#timerw').style.display='flex';$('#sopts').style.display='grid';$('#tbar').style.width='100%';
+tick=setInterval(()=>{left--;$('#tnum').textContent=left;$('#tbar').style.width=(left/30*100)+'%';if(left<=0){clearInterval(tick);finish(-1)}},1000)},notes.length*700)});
+const outs=[['The money is gone.','It was a cloned voice. Real emergencies can wait one call.','var(--bad)'],['Strong move.','A cloned voice can’t know your phrase. Then call her saved number to be sure.','var(--ok)'],['Best move.','You broke the panic. Mum answers from her real phone. She’s fine.','var(--ok)']];
+function finish(o){if(simDone)return;simDone=true;clearInterval(tick);$$('#sopts button').forEach(b=>b.disabled=true);
+const r=o<0?['Time ran out.','Pressure is the scam. Next time: pause, then call back.','var(--gold)']:outs[o];
+if(o>=0)$('#chat').insertAdjacentHTML('beforeend','<div class="me">'+['Sending now…','What’s our family phrase?','Hanging up to call your real number.'][o]+'</div>');
+const oc=$('#outc');oc.innerHTML='<b style="font:600 24px Lora,Georgia,serif;color:'+r[2]+'">'+r[0]+'</b><p style="margin-top:4px">'+r[1]+'</p>'+(o!==2?'<button class="ghost" id="retry" style="margin-top:12px;color:var(--gold)">Try again</button>':'');oc.style.background='var(--mauve2)';oc.classList.add('on');
+$('#pr2').textContent=o===2?'Best move':o===1?'Strong move':'Try again';seg(3);
+const rt=$('#retry');if(rt)rt.addEventListener('click',()=>{simDone=false;left=30;$('#tnum').textContent='30';$('#outc').classList.remove('on');$$('#sopts button').forEach(b=>b.disabled=false);$('#sopts').style.display='none';$('#timerw').style.display='none';$('#chat').innerHTML='';$('#simgo').style.display='inline-flex'})}
+$$('#sopts button').forEach(b=>b.addEventListener('click',()=>finish(+b.dataset.o)));
+
+/* calibration */
+const cq=[['“Hi, it’s your manager. I’m in a meeting. Buy 5 gift cards and send me the codes.”',1],['Your bank app shows a notification: “Your monthly statement is ready.”',0],['A video of a celebrity promising to double any crypto you send.',1],['Your friend texts from her usual number: “Running late, see you at 7.”',0]];
+const ca={},cc={};
+$('#cq').innerHTML=cq.map((q,i)=>'<div class="card"><p class="msgq">'+q[0]+'</p><div class="row2"><div class="tf"><button data-i="'+i+'" data-v="1" aria-pressed="false">Scam</button><button data-i="'+i+'" data-v="0" aria-pressed="false">Genuine</button></div><div class="conf"><button data-c="'+i+'" data-v="2" aria-pressed="false">Sure</button><button data-c="'+i+'" data-v="1" aria-pressed="false">Unsure</button></div></div></div>').join('');
+function scoreC(){if(Object.keys(ca).length<4||Object.keys(cc).length<4)return;
+let pts=0,sureN=0,sureR=0,unN=0,unR=0;cq.forEach((q,i)=>{const r=ca[i]===q[1];if(cc[i]===2){sureN++;if(r){sureR++;pts+=2}else pts-=2}else{unN++;if(r){unR++;pts+=1}}});
+const pc=n=>n?Math.round(n):0;const sa=sureN?Math.round(sureR/sureN*100):0,ua=unN?Math.round(unR/unN*100):0;
+const verdict=sureN&&sa<100?'You were sure about something you got wrong. That gap is exactly what scammers use.':sureN===4&&sa===100?'Confident and correct. Well calibrated.':'Good instincts. Notice where you hesitated.';
+$('#cres').innerHTML='<div><h3>Score: '+pts+' / 8</h3><p style="margin-top:8px">'+verdict+'</p><p class="small" style="margin-top:8px">Sure and right: +2 · Sure and wrong: −2 · Unsure and right: +1</p></div><div><div class="chart"><div><span>'+sa+'%</span><i style="height:'+Math.max(4,sa*1.6)+'px;background:var(--rose)"></i></div><div><span>'+ua+'%</span><i style="height:'+Math.max(4,ua*1.6)+'px;background:var(--lav)"></i></div></div><div style="display:flex;gap:26px;padding:6px 10px 0" class="small"><span style="flex:1;text-align:center">Accuracy when sure ('+sureN+')</span><span style="flex:1;text-align:center">Accuracy when unsure ('+unN+')</span></div></div>';
+$('#cres').classList.add('on');$('#pr3').textContent=pts+' / 8';seg(4)}
+$$('#cq .tf button').forEach(b=>b.addEventListener('click',()=>{$$('#cq .tf button[data-i="'+b.dataset.i+'"]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');ca[b.dataset.i]=+b.dataset.v;scoreC()}));
+$$('#cq .conf button').forEach(b=>b.addEventListener('click',()=>{$$('#cq .conf button[data-c="'+b.dataset.c+'"]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cc[b.dataset.c]=+b.dataset.v;scoreC()}));
+
+/* phrase */
+const W=['purple','mango','lantern','giraffe','thunder','velvet','pepper','harbour','cactus','ribbon','comet','biscuit','canoe','violet','meadow','marble','falcon','tamarind','kettle','sunrise','pebble','orchid','drum','safari','honey','orbit','lemon','compass','feather','island'];
+function gen(){const a=[];while(a.length<4){const w=W[Math.floor(Math.random()*W.length)];if(!a.includes(w))a.push(w)}$('#phr').textContent=a.join(' ');seg(5)}
+$('#gen').addEventListener('click',gen);
+$('#cpy').addEventListener('click',()=>{const t=$('#phr').textContent;if(t==='Tap generate')return;try{navigator.clipboard.writeText(t);$('#cpy').textContent='Copied'}catch(e){$('#cpy').textContent='Select and copy'}});
+}
+</script>
+</body>
+</html>
