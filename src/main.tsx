@@ -9,7 +9,7 @@ const projects:Project[]=[
 {id:'06',title:'Finding My Path',type:'Concept prototype · Nova Pioneer',statement:'A reflective career-exploration concept that puts the learner—not the interface—at the centre.',challenge:'Make career exploration more reflective, participatory and learner-led.',role:'Concept prototype combining video, reflection, peer learning, quizzes and AI-coach concepts.',focus:['LXD prototype','AI concepts','Youth learning']}
 ];
 const companies=['MBDI University','AfroCloud Technologies','CloudMyTribe','Nova Pioneer','CyberSafe Foundation','Virtually Testing Foundation','Some Fine Day Pix'];
-function Portfolio(){const navigate=useNavigate();const[filter,setFilter]=React.useState('All');React.useEffect(()=>{const els=document.querySelectorAll('.reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.14});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[]);const filters=['All','Learning design','Technical','Cybersecurity','AI'];const visible=projects.filter(p=>filter==='All'||(filter==='Cybersecurity'&&p.id==='05')||(filter==='AI'&&p.id==='06')||(filter==='Technical'&&['02','03','05'].includes(p.id))||(filter==='Learning design'&&!['05'].includes(p.id)));return <><header><a className="mark" href="#top" aria-label="Tessa Angelika home">TA</a><nav aria-label="Primary"><a href="#work">Work</a><a href="#practice">Practice</a><a href="#about">About</a></nav><a className="contactLink" href="#contact">Start a conversation</a></header><main id="top"><section className="hero"><div className="signal"><span></span>Available for selected collaborations</div><p className="kicker">Learning Experience Designer <i/> Cybersecurity Practitioner</p><h1>I design learning that makes <em>complexity feel clear.</em></h1><div className="heroBottom"><p>I bring over five years of end-to-end experience designing and delivering digital learning for adult learners across professional, technical and educational contexts—combining learning design, AI-assisted production and cybersecurity practice.</p><a href="#work">Explore selected work <span>↓</span></a></div><div className="path" aria-hidden="true"><span>DISCOVER</span><b></b><span>DESIGN</span><b></b><span>DEVELOP</span><b></b><span>DELIVER</span></div></section><section className="trusted reveal" aria-label="Organizations and collaborations"><p>EXPERIENCE ACROSS</p><div className="marquee"><div>{[...companies,...companies].map((c,i)=><span key={c+i}>{c}</span>)}</div></div></section><section className="work reveal" id="work"><div className="sectionHead"><div><p className="index">01 / SELECTED WORK</p><h2>Work is the evidence.</h2></div><p>Each project begins with a different problem. The constant is a learner-first approach to structure, interaction and application.</p></div><div className="filters" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="projectCount"><span>{String(visible.length).padStart(2,'0')} projects</span><span>Click a project to explore the case study</span></div><div className="projects">{visible.map((p,i)=><article className="project reveal" key={p.id} onClick={()=>location.href=`/work/${p.id}`} role="link" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")location.href=`/work/${p.id}`}}><div className="projectTop"><span>{p.id}</span><span>{p.type}</span></div><div className="projectAction" aria-hidden="true"><span>View case study</span><b>↗</b></div><div className="projectVisual">{p.image?<img src={p.image} alt={p.imageAlt||`${p.title} project preview`} loading="lazy"/>:<><span>PROJECT IMAGE</span><small>Project evidence coming soon</small></>}</div><div className="projectBody"><div><h3>{p.title}</h3><p className="statement">{p.statement}</p></div><div className="projectMeta"><dl><div><dt>Challenge</dt><dd>{p.challenge}</dd></div><div><dt>My contribution</dt><dd>{p.role}</dd></div></dl><div className="chips">{p.focus.map(x=><span key={x}>{x}</span>)}</div></div></div></article>)}</div></section><section className="work" id="demos"><div className="sectionHead"><div><p className="index">LEARNING DEMONSTRATIONS</p><h2>Experience the learning.</h2></div><p>Explore interactive learning samples and the design decisions behind them.</p></div><div className="projects"><article className="project" style={{cursor:"pointer"}} onClick={()=>navigate("/work/construction-risk")}><div className="projectTop"><span>01</span><span>Case-based learning</span></div><div className="projectBody"><div><CourseCover slug="construction-risk" title="Why Do Construction Projects Fail?"/><h3>Why Do Construction Projects Fail?</h3><p className="statement">A 25-minute interactive module exploring risk through real-world case evidence and practical decisions.</p><Link to="/work/construction-risk">View case study ↗</Link></div></div></article>{demoData.map((d,i)=><article className="project" key={d[0]} style={{cursor:"pointer"}} onClick={()=>navigate("/work/"+d[0])}><div className="projectTop"><span>{String(i+2).padStart(2,"0")}</span><span>{d[2]}</span></div><div className="projectBody"><div><CourseCover slug={d[0]} title={d[1]}/><h3>{d[1]}</h3><p className="statement">{d[6]}</p><Link to={"/work/"+d[0]}>View case study ↗</Link></div></div></article>)}</div></section><section className="practice reveal" id="practice"><div className="sectionHead"><div><p className="index">02 / PRACTICE</p><h2>Design, technology and security.</h2></div><p>Tools matter when they help create a better learning decision. My practice combines learning architecture with modern production and technical fluency.</p></div><div className="practiceGrid"><Practice n="01" title="Learning design" copy="Learner journeys, curriculum, scenario design, assessment and performance-focused experiences." tools="Articulate Storyline · Rise · 360 · Vyond · Camtasia · Canva"/><Practice n="02" title="Learning platforms" copy="Delivery, QA, learner support and structured learning paths across modern LMS environments." tools="Moodle · Tovuti · Canvas · TalentLMS · 360Learning · Docebo"/><Practice n="03" title="AI-enhanced production" copy="AI used deliberately to accelerate ideation, media production and learning development—not replace design judgement." tools="Claude · ChatGPT · Gemini · Synthesia · HeyGen · ElevenLabs · Noiz · Mindsmith"/><Practice n="04" title="Cybersecurity education" copy="Threat awareness, cloud security and security-focused learning design informed by technical practice." tools="MITRE ATT&CK Navigator · AttackIQ · Breach & Attack Simulation · Purple Teaming · Attack Flows · Jupyter Notebooks · IAM · AWS/Azure security"/></div></section><section className="about reveal" id="about"><p className="index">03 / ABOUT</p><div className="aboutGrid"><h2>Creative thinking.<br/>Structured learning.<br/><span>Technical depth.</span></h2><div><p className="large">I work at the intersection of learning design, digital education and technology.</p><p>My background in Theatre Arts and Film Technology shapes how I think about narrative, attention and experience. I am also pursuing a BSc in Computer Science, bringing deeper systems thinking to my work in cloud and cybersecurity. That combination helps me make technical knowledge understandable without making it simplistic.</p><p>Based in Nairobi, Kenya. I work with local and international teams and am available for full-time, contract and freelance opportunities.</p></div></div></section><section className="credentials reveal"><p className="index">04 / CREDENTIALS</p><div className="sectionHead"><div><h2>Learning depth. Technical credibility.</h2></div><p>Formal training across cloud, cybersecurity, IT service management and AI complements my learning-design practice.</p></div><div className="credentialGrid"><article><span>CLOUD</span><h3>AWS Certified Cloud Practitioner</h3><p>CLF-C02 · Score 804/1000 · 2024</p></article><article><span>CLOUD</span><h3>Microsoft Azure Fundamentals</h3><p>AZ-900 · 2023</p></article><article><span>SECURITY</span><h3>CyberGirls Cloud Security</h3><p>Grade A · 76.92/100 · 2023</p></article><article><span>SECURITY</span><h3>Junior Cybersecurity Analyst</h3><p>Cisco Networking Academy · 2023</p></article><article><span>SERVICE MANAGEMENT</span><h3>ITIL v4 Foundation</h3><p>2023</p></article><article><span>AI</span><h3>Future of AI</h3><p>BlueDot Impact · 2026</p></article></div></section><section className="experience reveal"><p className="index">05 / EXPERIENCE</p><div className="sectionHead"><div><h2>Across learning and security.</h2></div><p>My experience spans professional education, cloud learning, cybersecurity validation, youth learning and media education.</p></div><div className="experienceList"><div><b>2026 — Present</b><span>Program & Learning Experience Designer</span><small>Embrace Partners / MBDI University · Remote, USA</small></div><div><b>2024 — 2025</b><span>eLearning Specialist</span><small>AfroCloud Technologies · Nairobi, Kenya</small></div><div><b>2024</b><span>Cybersecurity Validation Analyst · Internship</span><small>Virtually Testing Foundation · Remote, USA</small></div><div><b>2023 — 2024</b><span>Learning & Development Consultant</span><small>CloudMyTribe · Nairobi, Kenya</small></div><div><b>2024</b><span>Learning Experience Designer</span><small>Nova Pioneer School · Nairobi, Kenya</small></div><div><b>2023</b><span>CyberGirls Fellow</span><small>CyberSafe Foundation · Remote, Nigeria</small></div><div><b>2021 — 2022</b><span>Instructional Designer & IT Support</span><small>Some Fine Day Pix · Remote, Berlin, Germany</small></div></div></section><section className="process reveal"><p className="index">06 / HOW I WORK</p><div className="steps"><Step n="01" t="Discover" c="Learners, context, performance needs and constraints."/><Step n="02" t="Design" c="Outcomes, journeys, interactions and assessment."/><Step n="03" t="Develop" c="Scenarios, content, multimedia and accessible experiences."/><Step n="04" t="Improve" c="QA, delivery, feedback and evidence-led iteration."/></div></section><section className="contact reveal" id="contact"><p className="index">07 / CONTACT</p><h2>Have a learning problem<br/>worth solving?</h2><div className="contactBottom"><p>Let’s create something clear, useful and human.</p><div><a href="mailto:tessangelika@gmail.com">tessangelika@gmail.com</a><a href="https://www.linkedin.com/in/tessammaitsi/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://drive.google.com/file/d/18J3NQsnghF2cuDqK1Ruu9wg6jXyKO5ud/view?usp=sharing" target="_blank" rel="noreferrer">Portfolio PDF ↗</a></div></div></section></main><footer><span>© {new Date().getFullYear()} Tessa Angelika Mmaitsi</span><span>Learning / Experience / Security</span></footer></>};
+function Portfolio(){const navigate=useNavigate();const[filter,setFilter]=React.useState('All');React.useEffect(()=>{const els=document.querySelectorAll('.reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.14});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[]);const filters=['All','Learning design','Technical','Cybersecurity','AI'];const visible=projects.filter(p=>filter==='All'||(filter==='Cybersecurity'&&p.id==='05')||(filter==='AI'&&p.id==='06')||(filter==='Technical'&&['02','03','05'].includes(p.id))||(filter==='Learning design'&&!['05'].includes(p.id)));return <><header><a className="mark" href="#top" aria-label="Tessa Angelika home">TA</a><nav aria-label="Primary"><a href="#work">Work</a><a href="#practice">Practice</a><a href="#about">About</a></nav><a className="contactLink" href="#contact">Start a conversation</a></header><main id="top"><section className="hero"><div className="signal"><span></span>Available for selected collaborations</div><p className="kicker">Learning Experience Designer <i/> Cybersecurity Practitioner</p><h1>I design learning that makes <em>complexity feel clear.</em></h1><div className="heroBottom"><p>I bring over five years of end-to-end experience designing and delivering digital learning for adult learners across professional, technical and educational contexts—combining learning design, AI-assisted production and cybersecurity practice.</p><a href="#work">Explore selected work <span>↓</span></a></div><div className="path" aria-hidden="true"><span>DISCOVER</span><b></b><span>DESIGN</span><b></b><span>DEVELOP</span><b></b><span>DELIVER</span></div></section><section className="trusted reveal" aria-label="Organizations and collaborations"><p>EXPERIENCE ACROSS</p><div className="marquee"><div>{[...companies,...companies].map((c,i)=><span key={c+i}>{c}</span>)}</div></div></section><section className="work reveal" id="work"><div className="sectionHead"><div><p className="index">01 / SELECTED WORK</p><h2>Work is the evidence.</h2></div><p>Each project begins with a different problem. The constant is a learner-first approach to structure, interaction and application.</p></div><div className="filters" role="group" aria-label="Filter projects">{filters.map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="projectCount"><span>{String(visible.length).padStart(2,'0')} projects</span><span>Click a project to explore the case study</span></div><div className="projects">{visible.map((p,i)=><article className="project reveal" key={p.id} onClick={()=>location.href=`/work/${p.id}`} role="link" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")location.href=`/work/${p.id}`}}><div className="projectTop"><span>{p.id}</span><span>{p.type}</span></div><div className="projectAction" aria-hidden="true"><span>View case study</span><b>↗</b></div><div className="projectVisual">{p.image?<img src={p.image} alt={p.imageAlt||`${p.title} project preview`} loading="lazy"/>:<><span>PROJECT IMAGE</span><small>Project evidence coming soon</small></>}</div><div className="projectBody"><div><h3>{p.title}</h3><p className="statement">{p.statement}</p></div><div className="projectMeta"><dl><div><dt>Challenge</dt><dd>{p.challenge}</dd></div><div><dt>My contribution</dt><dd>{p.role}</dd></div></dl><div className="chips">{p.focus.map(x=><span key={x}>{x}</span>)}</div></div></div></article>)}</div></section><section className="work" id="demos"><div className="sectionHead"><div><p className="index">LEARNING DEMONSTRATIONS</p><h2>Experience the learning.</h2></div><p>Explore interactive learning samples and the design decisions behind them.</p></div><div className="projects"><article className="project" style={{cursor:"pointer"}} onClick={()=>navigate("/work/construction-risk")}><div className="projectTop"><span>01</span><span>Case-based learning</span></div><div className="projectBody"><div><CourseCover slug="construction-risk" title="Why Do Construction Projects Fail?"/><h3>Why Do Construction Projects Fail?</h3><p className="statement">{authoredCases["construction-risk"].subtitle}</p><Link to="/work/construction-risk">View case study ↗</Link></div></div></article>{demoData.map((d,i)=><article className="project" key={d[0]} style={{cursor:"pointer"}} onClick={()=>navigate("/work/"+d[0])}><div className="projectTop"><span>{String(i+2).padStart(2,"0")}</span><span>{d[2]}</span></div><div className="projectBody"><div><CourseCover slug={d[0]} title={d[1]}/><h3>{d[1]}</h3><p className="statement">{authoredCases[d[0] as AuthoredSlug].card || authoredCases[d[0] as AuthoredSlug].subtitle}</p><Link to={"/work/"+d[0]}>View case study ↗</Link></div></div></article>)}</div></section><section className="practice reveal" id="practice"><div className="sectionHead"><div><p className="index">02 / PRACTICE</p><h2>Design, technology and security.</h2></div><p>Tools matter when they help create a better learning decision. My practice combines learning architecture with modern production and technical fluency.</p></div><div className="practiceGrid"><Practice n="01" title="Learning design" copy="Learner journeys, curriculum, scenario design, assessment and performance-focused experiences." tools="Articulate Storyline · Rise · 360 · Vyond · Camtasia · Canva"/><Practice n="02" title="Learning platforms" copy="Delivery, QA, learner support and structured learning paths across modern LMS environments." tools="Moodle · Tovuti · Canvas · TalentLMS · 360Learning · Docebo"/><Practice n="03" title="AI-enhanced production" copy="AI used deliberately to accelerate ideation, media production and learning development—not replace design judgement." tools="Claude · ChatGPT · Gemini · Synthesia · HeyGen · ElevenLabs · Noiz · Mindsmith"/><Practice n="04" title="Cybersecurity education" copy="Threat awareness, cloud security and security-focused learning design informed by technical practice." tools="MITRE ATT&CK Navigator · AttackIQ · Breach & Attack Simulation · Purple Teaming · Attack Flows · Jupyter Notebooks · IAM · AWS/Azure security"/></div></section><section className="about reveal" id="about"><p className="index">03 / ABOUT</p><div className="aboutGrid"><h2>Creative thinking.<br/>Structured learning.<br/><span>Technical depth.</span></h2><div><p className="large">I work at the intersection of learning design, digital education and technology.</p><p>My background in Theatre Arts and Film Technology shapes how I think about narrative, attention and experience. I am also pursuing a BSc in Computer Science, bringing deeper systems thinking to my work in cloud and cybersecurity. That combination helps me make technical knowledge understandable without making it simplistic.</p><p>Based in Nairobi, Kenya. I work with local and international teams and am available for full-time, contract and freelance opportunities.</p></div></div></section><section className="credentials reveal"><p className="index">04 / CREDENTIALS</p><div className="sectionHead"><div><h2>Learning depth. Technical credibility.</h2></div><p>Formal training across cloud, cybersecurity, IT service management and AI complements my learning-design practice.</p></div><div className="credentialGrid"><article><span>CLOUD</span><h3>AWS Certified Cloud Practitioner</h3><p>CLF-C02 · Score 804/1000 · 2024</p></article><article><span>CLOUD</span><h3>Microsoft Azure Fundamentals</h3><p>AZ-900 · 2023</p></article><article><span>SECURITY</span><h3>CyberGirls Cloud Security</h3><p>Grade A · 76.92/100 · 2023</p></article><article><span>SECURITY</span><h3>Junior Cybersecurity Analyst</h3><p>Cisco Networking Academy · 2023</p></article><article><span>SERVICE MANAGEMENT</span><h3>ITIL v4 Foundation</h3><p>2023</p></article><article><span>AI</span><h3>Future of AI</h3><p>BlueDot Impact · 2026</p></article></div></section><section className="experience reveal"><p className="index">05 / EXPERIENCE</p><div className="sectionHead"><div><h2>Across learning and security.</h2></div><p>My experience spans professional education, cloud learning, cybersecurity validation, youth learning and media education.</p></div><div className="experienceList"><div><b>2026 — Present</b><span>Program & Learning Experience Designer</span><small>Embrace Partners / MBDI University · Remote, USA</small></div><div><b>2024 — 2025</b><span>eLearning Specialist</span><small>AfroCloud Technologies · Nairobi, Kenya</small></div><div><b>2024</b><span>Cybersecurity Validation Analyst · Internship</span><small>Virtually Testing Foundation · Remote, USA</small></div><div><b>2023 — 2024</b><span>Learning & Development Consultant</span><small>CloudMyTribe · Nairobi, Kenya</small></div><div><b>2024</b><span>Learning Experience Designer</span><small>Nova Pioneer School · Nairobi, Kenya</small></div><div><b>2023</b><span>CyberGirls Fellow</span><small>CyberSafe Foundation · Remote, Nigeria</small></div><div><b>2021 — 2022</b><span>Instructional Designer & IT Support</span><small>Some Fine Day Pix · Remote, Berlin, Germany</small></div></div></section><section className="process reveal"><p className="index">06 / HOW I WORK</p><div className="steps"><Step n="01" t="Discover" c="Learners, context, performance needs and constraints."/><Step n="02" t="Design" c="Outcomes, journeys, interactions and assessment."/><Step n="03" t="Develop" c="Scenarios, content, multimedia and accessible experiences."/><Step n="04" t="Improve" c="QA, delivery, feedback and evidence-led iteration."/></div></section><section className="contact reveal" id="contact"><p className="index">07 / CONTACT</p><h2>Have a learning problem<br/>worth solving?</h2><div className="contactBottom"><p>Let’s create something clear, useful and human.</p><div><a href="mailto:tessangelika@gmail.com">tessangelika@gmail.com</a><a href="https://www.linkedin.com/in/tessammaitsi/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://drive.google.com/file/d/18J3NQsnghF2cuDqK1Ruu9wg6jXyKO5ud/view?usp=sharing" target="_blank" rel="noreferrer">Portfolio PDF ↗</a></div></div></section></main><footer><span>© {new Date().getFullYear()} Tessa Angelika Mmaitsi</span><span>Learning / Experience / Security</span></footer></>};
 function App(){const {pathname:path,hash}=useLocation();React.useEffect(()=>{if(hash){requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView());}else window.scrollTo(0,0);},[path,hash]);if(path==='/work/construction-risk')return <ConstructionCase/>;const demo=demoData.find(d=>path==='/work/'+d[0]);if(demo)return <DemoCase d={demo}/>;if(path.startsWith('/work/'))return <CaseStudy/>;return <Portfolio/>}function CaseStudy(){const id=useLocation().pathname.split('/')[2];const navigate=useNavigate();const p=projects.find(x=>x.id===id)||projects[0];if(p.id==='01')return <MBDICase navigate={navigate}/>;if(['02','03','04','05'].includes(p.id))return <DeepCase p={p} navigate={navigate}/>;return <main className="case"><button className="caseBack" onClick={()=>{if(window.history.length>1)navigate(-1);else navigate("/")}} aria-label="Go back">← Back</button><Link className="caseHome" to="/">TA / Home</Link><section className="caseHero"><p className="index">CASE STUDY / {p.id}</p><p className="caseType">{p.type}</p><h1>{p.title}</h1><p className="caseLead">{p.statement}</p><div className="caseCover"><span>FEATURE PROJECT IMAGE</span><small>Add project hero image / course interface / storyboard</small></div></section><section className="caseStory"><aside><span>THE BRIEF</span></aside><div><h2>The challenge</h2><p>{p.challenge}</p><h2>My contribution</h2><p>{p.role}</p></div></section><section className="caseGallery"><div>PROJECT IMAGE 01</div><div>PROJECT IMAGE 02</div><div>PROJECT IMAGE 03</div></section><section className="caseStory"><aside><span>DESIGN APPROACH</span></aside><div><h2>From complexity to a clear learning journey.</h2><p>The work is structured around learner context, meaningful outcomes, purposeful interaction and opportunities to apply knowledge. This section is ready for my project-specific process, design decisions and evidence.</p><div className="caseSteps">{['Discover','Structure','Prototype','Develop','Evaluate'].map((x,i)=><span key={x}><b>0{i+1}</b>{x}</span>)}</div></div></section><section className="caseOutcome"><p className="index">REFLECTION / OUTCOME</p><h2>What changed because of the design?</h2><p>Verified project outcomes, learner feedback and Tessa’s reflection will appear here once the supporting material is added.</p><Link to="/work">Explore more work →</Link></section></main>}function DeepCase({p,navigate}:{p:Project,navigate:any}){const map:any={
 '02':{label:'TECHNICAL LEARNING',headline:'Turning technical concepts into demonstrable skills.',audience:'Technical learners developing practical capability',approach:['Clarify the skill','Sequence complexity','Practise application','Assess performance'],media:['CURRICULUM / PATHWAY','PRACTICAL ACTIVITY','LEARNING INTERFACE']},
 '03':{label:'CLOUD LEARNING',headline:'A clearer pathway through cloud learning.',audience:'Learners navigating technical and certification-oriented development',approach:['Map the pathway','Reduce friction','Build momentum','Support progression'],media:['LEARNING PATH','MICROLEARNING','WORKSHOP / LMS']},
@@ -113,6 +113,838 @@ function CourseGallery({slug}:{slug:string}) {
     </div>
   </section>;
 }
-function DemoCase({d}:{d:Demo}){return <main className="case"><a className="caseBack" href="/#demos">← Portfolio</a><section className="caseHero"><p className="index">LEARNING DEMONSTRATION</p><p className="caseType">{d[2]}</p><h1>{d[1]}</h1><CourseCover slug={d[0]} title={d[1]}/><p className="caseLead">{d[5]}</p>{d[9]&&<a href={d[9]} target="_blank" rel="noopener noreferrer">Launch interactive module ↗</a>}</section><section className="caseFacts"><div><span>AUDIENCE</span><p>{d[4]}</p></div><div><span>FORMAT</span><p>{d[3]}</p></div><div><span>FOCUS</span><p>{d[2]}</p></div></section><section className="caseStory"><aside>01 / DESIGN APPROACH</aside><div><h2>Learning through experience.</h2><p>{d[6]}</p><div className="decisionGrid">{d[7].map((x,i)=><article key={x}><b>0{i+1}</b><h3>{x}</h3></article>)}</div></div></section><CourseGallery key={d[0]} slug={d[0]}/><section className="caseOutcome"><p className="index">02 / INTENDED LEARNING OUTCOMES</p><h2>{d[8]}</h2><p>Measured learner outcomes are not reported in this case study.</p><a href="/#demos">Explore more work →</a></section></main>}
-function ConstructionCase(){return <main className="case"><Link className="caseBack" to="/#demos">← Portfolio</Link><section className="caseHero"><p className="index">LEARNING DEMONSTRATION / 01</p><p className="caseType">Case-based scenario learning</p><h1>Why Do Construction Projects Fail?</h1><CourseCover slug="construction-risk" title="Why Do Construction Projects Fail?"/><p className="caseLead">An interactive learning experience that turns abstract construction risk into practical decisions.</p><a href="https://claude.ai/artifact/3V5oWjvZh67ewFUhwqhdPV" target="_blank" rel="noopener noreferrer">Launch interactive module ↗</a></section><section className="caseFacts"><div><span>ROLE</span><p>Learning experience designer: research, learning design, interaction and visual design.</p></div><div><span>AUDIENCE</span><p>Construction professionals, contractors and business owners.</p></div><div><span>FORMAT</span><p>25 minutes · Self-paced · Mobile-friendly</p></div></section><section className="caseStory"><aside>01 / CHALLENGE</aside><div><h2>Make risk tangible.</h2><p>Help learners understand how ordinary decisions can combine into serious project failures, rather than simply reading abstract risk principles.</p></div></section><section className="caseStory soft"><aside>02 / APPROACH</aside><div><h2>Predict, explore and apply.</h2><p>The module uses the Champlain Towers South collapse as a case study. Objectives progress from identifying causes to analysing evidence and applying principles, following Bloom’s Taxonomy.</p><div className="decisionGrid">{['Prediction slider','Photo flashcards','Drag-and-drop sorting','Interactive building hotspots','Case timeline','Knowledge check and feedback'].map((x,i)=><article key={x}><b>0{i+1}</b><h3>{x}</h3></article>)}</div></div></section><CourseGallery slug="construction-risk"/><section className="caseOutcome"><p className="index">03 / INTENDED LEARNING OUTCOMES</p><h2>Assess early. Communicate openly. Act on warnings.</h2><p>Learners are intended to identify five root causes, explain their interaction and commit to a practical action. Measured learner outcomes are not reported.</p><Link to="/#demos">Explore more work →</Link></section></main>}
+const authoredCases = {
+  "real-or-rendered": {
+    "title": "Real or rendered?",
+    "subtitle": "An adaptive e-learning experience on deepfakes and AI voice-cloning scams",
+    "meta": [],
+    "card": "A 15-minute adaptive course where AI safety, cybersecurity and learning design meet. It diagnoses what you know, sets your route, puts you under pressure in a live scam simulation, and measures how well your confidence matches your accuracy.",
+    "link": "https://claude.ai/artifact/BGLhtNN5mdEbT1SEwstqot",
+    "sections": [
+      {
+        "heading": "Why I made it",
+        "items": [
+          {
+            "text": "AI can now fake a face or a voice from a few public clips. Most awareness training still tells people to \"look for glitches\", which no longer works. I wanted to teach the habit that does work: pause, verify, call back. And I wanted to show what modern learning design can do beyond slides and quizzes.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Audience",
+        "items": [
+          {
+            "text": "Anyone who uses a phone. Families, professionals and finance teams. No tech background needed.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Learning objectives",
+        "items": [
+          {
+            "text": "Explain how deepfakes and voice clones are made.",
+            "list": true
+          },
+          {
+            "text": "Recognise pressure tactics in AI-powered scams.",
+            "list": true
+          },
+          {
+            "text": "Respond to a suspicious call: pause, verify, call back.",
+            "list": true
+          },
+          {
+            "text": "Judge their own confidence more accurately.",
+            "list": true
+          },
+          {
+            "text": "Set up a family safe phrase.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "What makes it state of the art",
+        "items": [
+          {
+            "text": "Adaptive route: a 60-second diagnostic with confidence ratings sets a personal path. Learners who already know the basics skip them.",
+            "list": true
+          },
+          {
+            "text": "Discovery-based case study: learners reveal, face by face, that every person on the real $25.6M Arup video call was AI-generated.",
+            "list": true
+          },
+          {
+            "text": "Live, timed simulation: voice notes arrive with a 30-second countdown, recreating the panic scammers rely on. Three choices lead to three different endings.",
+            "list": true
+          },
+          {
+            "text": "Confidence-based assessment: being sure and wrong costs more than being unsure. A calibration chart shows accuracy when sure versus unsure, building metacognition.",
+            "list": true
+          },
+          {
+            "text": "Performance support: a family safe phrase generator turns FBI guidance into an action learners take before they leave.",
+            "list": true
+          },
+          {
+            "text": "Spaced retrieval: learners can set a reminder, and a 60-second refresher is waiting when they return three days later.",
+            "list": true
+          },
+          {
+            "text": "Learning profile: route, simulation outcome and score are shown back to the learner at the end.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Design decisions",
+        "items": [
+          {
+            "text": "My personal brand: dark mauve, coral rose, warm gold and lavender, with Lora and Poppins.",
+            "list": true
+          },
+          {
+            "text": "Minimal text, one idea per section, learning by doing.",
+            "list": true
+          },
+          {
+            "text": "Facts sourced from CNN and Hong Kong police (Arup case) and FBI guidance on safe phrases.",
+            "list": true
+          },
+          {
+            "text": "Responsive, keyboard accessible, and no personal data leaves the browser.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Adaptive learning, scenario-based and simulation learning, certainty-based marking, spaced retrieval practice, and Kirkpatrick Levels 1 to 3 (reaction, learning and a real-world behaviour: setting up a safe phrase).",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Claude, HTML, CSS and JavaScript.",
+            "list": false
+          }
+        ]
+      }
+    ]
+  },
+  "day-online": {
+    "title": "Can you survive a day online?",
+    "subtitle": "Cybersecurity for complete beginners: a game-based e-learning module for CyberSafe Foundation",
+    "meta": [],
+    "card": "A 20-minute game played on a pretend phone. Beginners get through one day online, from passwords to scam texts to oversharing, and earn a shield score as they go.",
+    "link": "https://claude.ai/artifact/E2DbAhEp9BAawkw1wJDBNq",
+    "sections": [
+      {
+        "heading": "The challenge",
+        "items": [
+          {
+            "text": "Most cyber attacks start with an everyday human moment: a tap, a reply, a reused password. People new to tech often find security training scary, technical or boring. CyberSafe Foundation needed something simple, practical and fun for people with no prior experience.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Audience",
+        "items": [
+          {
+            "text": "Complete beginners, including students, career changers and everyday phone users. No tech background needed.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Learning objectives",
+        "items": [
+          {
+            "text": "Create strong passphrases.",
+            "list": true
+          },
+          {
+            "text": "Spot scam messages and phishing red flags.",
+            "list": true
+          },
+          {
+            "text": "Turn on 2-step verification and protect their codes.",
+            "list": true
+          },
+          {
+            "text": "Choose safe networks and keep devices updated.",
+            "list": true
+          },
+          {
+            "text": "Think before sharing personal details online.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "My approach",
+        "items": [
+          {
+            "text": "I set the whole course on a phone, the device beginners use most. One day, seven moments, each a short level with one heading, one line and a hands-on task. A shield meter rewards good choices, so learners stay motivated and see their progress.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Levels and interactions",
+        "items": [
+          {
+            "text": "Passwords: a live meter shows roughly how long a password would take to crack.",
+            "list": true
+          },
+          {
+            "text": "Scam or safe?: sort four messages, with a reason for each.",
+            "list": true
+          },
+          {
+            "text": "Red flags: tap the four warning signs in a phishing email.",
+            "list": true
+          },
+          {
+            "text": "2-step verification: switch it on, then handle a code-sharing scam.",
+            "list": true
+          },
+          {
+            "text": "Café Wi-Fi: choose the safe way to send money.",
+            "list": true
+          },
+          {
+            "text": "Updates: update tonight, or later?",
+            "list": true
+          },
+          {
+            "text": "Oversharing: spot three risks in a social post.",
+            "list": true
+          },
+          {
+            "text": "Shield score: a badge and six habits to start this week.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Design decisions",
+        "items": [
+          {
+            "text": "Branded in CyberSafe Foundation blue, with a lime accent for rewards.",
+            "list": true
+          },
+          {
+            "text": "Minimal text: learners learn by doing, not reading.",
+            "list": true
+          },
+          {
+            "text": "Realistic local scenarios, such as mobile money scams, with all names and messages made up.",
+            "list": true
+          },
+          {
+            "text": "Gamified with a shield score for motivation and instant feedback.",
+            "list": true
+          },
+          {
+            "text": "Sourced statistic from the Verizon 2025 Data Breach Investigations Report.",
+            "list": true
+          },
+          {
+            "text": "Responsive and keyboard accessible.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Gamification, scenario-based learning, practice with immediate feedback, and Kirkpatrick Levels 1 and 2.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Claude, HTML, CSS and JavaScript.",
+            "list": false
+          }
+        ]
+      }
+    ]
+  },
+  "carer": {
+    "title": "Who cares for the carer?",
+    "subtitle": "Wellbeing for healthcare workers: an interactive story course",
+    "meta": [
+      "Reimagined from a Mental Health and Wellbeing course designed for learners at the University of Global Health Equity (UGHE), Rwanda, with AfroCloud Technologies"
+    ],
+    "card": "A 20-minute story course. Learners follow Aline, a ward nurse, through one shift, and practise five skills to protect their mind and support others.",
+    "link": "https://claude.ai/artifact/W7C8WcUfxzacCinXmYGNki",
+    "sections": [
+      {
+        "heading": "The challenge",
+        "items": [
+          {
+            "text": "Healthcare workers care for everyone but themselves. Wellbeing training is often long, clinical and easy to skip. The original course was built in Articulate Rise. Here I reimagined it in a completely different format to show range: short, visual, and built around one character.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Audience",
+        "items": [
+          {
+            "text": "Nurses, clinicians, students and health workers. No mental health background needed.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Learning objectives",
+        "items": [
+          {
+            "text": "Read the mental health continuum.",
+            "list": true
+          },
+          {
+            "text": "Spot the three signs of burnout.",
+            "list": true
+          },
+          {
+            "text": "Use Look, Listen, Link to support someone in distress.",
+            "list": true
+          },
+          {
+            "text": "Reach a struggling colleague.",
+            "list": true
+          },
+          {
+            "text": "Build a simple wellbeing plan.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "My approach",
+        "items": [
+          {
+            "text": "One nurse, one shift, one screen at a time. A clock moves from 06:30 to 21:00, so every activity sits inside a real moment. Text is kept to a line or two per screen. Learners learn by doing: sliding, matching, choosing and planning.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Interactions",
+        "items": [
+          {
+            "text": "Mood check-in: a weather-style check with a kind reply.",
+            "list": true
+          },
+          {
+            "text": "Tap to reveal: WHO and ILO figures on mental health at work.",
+            "list": true
+          },
+          {
+            "text": "Continuum slider: a face changes as Aline moves from thriving to unwell.",
+            "list": true
+          },
+          {
+            "text": "Burnout matching: thoughts matched to WHO's three signs.",
+            "list": true
+          },
+          {
+            "text": "Psychological first aid chat: a branching conversation using Look, Listen, Link.",
+            "list": true
+          },
+          {
+            "text": "Colleague chat: practice opening a supportive conversation.",
+            "list": true
+          },
+          {
+            "text": "Wellbeing plan: three habits, a warning sign and a go-to person.",
+            "list": true
+          },
+          {
+            "text": "Quiz and close: explained feedback and where to find support.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Design decisions",
+        "items": [
+          {
+            "text": "Warm storybook look in paper, terracotta and plum, to feel safe for a sensitive topic.",
+            "list": true
+          },
+          {
+            "text": "Minimal text: one idea per screen, short sentences, no jargon.",
+            "list": true
+          },
+          {
+            "text": "Psychological safety: nothing personal leaves the learner's browser, and support contacts appear at the end.",
+            "list": true
+          },
+          {
+            "text": "Facts and frameworks sourced from WHO and the ILO.",
+            "list": true
+          },
+          {
+            "text": "Responsive and keyboard accessible.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Narrative and scenario-based learning, WHO Psychological First Aid (Look, Listen, Link), the mental health continuum model, and Kirkpatrick Levels 1 and 2.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Original course: Articulate Rise. This version: Claude, HTML, CSS and JavaScript.",
+            "list": false
+          }
+        ]
+      }
+    ]
+  },
+  "cloud-security": {
+    "title": "Cloud Security Essentials",
+    "subtitle": "Interactive e-learning module for CloudMyTribe",
+    "meta": [
+      "Role: Volunteer L&D Consultant, Learning Experience Designer"
+    ],
+    "card": "A 25-minute interactive course that teaches beginners who secures what in the cloud, and how most cloud breaches really happen. Learners sort tasks, audit a mock cloud console, study a real breach and make decisions in on-the-job scenarios.",
+    "link": "https://claude.ai/artifact/Tr219xJtWYh2jcP5tmjq6W",
+    "sections": [
+      {
+        "heading": "The challenge",
+        "items": [
+          {
+            "text": "CloudMyTribe supports people starting out in cloud careers. Many beginners assume the cloud provider keeps everything safe. In reality, most cloud security failures come from how the customer sets things up. Learners needed a practical, low-jargon way to understand the shared responsibility model and build safe habits before working in a real cloud account.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Audience",
+        "items": [
+          {
+            "text": "Beginners and aspiring cloud professionals, including career changers with little or no security background.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Learning objectives",
+        "items": [
+          {
+            "text": "Explain who is responsible for what in the cloud.",
+            "list": true
+          },
+          {
+            "text": "Describe six controls that protect cloud workloads.",
+            "list": true
+          },
+          {
+            "text": "Spot the most common cloud misconfigurations.",
+            "list": true
+          },
+          {
+            "text": "Apply least privilege and safe habits to real situations.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "My approach",
+        "items": [
+          {
+            "text": "I designed the module around doing, not reading. Every concept is practised straight away, and every activity gives instant, explained feedback. The course opens by challenging an assumption, moves into hands-on practice, grounds the lesson in a real breach, and ends with a commitment learners can act on the same week.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Interactions",
+        "items": [
+          {
+            "text": "Guess the stat: a slider that asks learners to predict what share of cloud failures are the customer's fault, before revealing the real figures.",
+            "list": true
+          },
+          {
+            "text": "Whose job is it?: drag and drop on the shared responsibility model, with a tap fallback for phones.",
+            "list": true
+          },
+          {
+            "text": "Six controls: flip cards for identity and access, MFA, encryption, network rules, logging and backups, each with one habit to build.",
+            "list": true
+          },
+          {
+            "text": "Audit the account: a mock cloud console where learners find six risky settings among two safe ones.",
+            "list": true
+          },
+          {
+            "text": "Real breach: the Capital One 2019 case as a swipeable timeline with three lessons.",
+            "list": true
+          },
+          {
+            "text": "What would you do?: three branching workplace scenarios with coaching on every choice.",
+            "list": true
+          },
+          {
+            "text": "Knowledge check and completion: explained quiz feedback, a security checklist and a personal commitment box.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Design decisions",
+        "items": [
+          {
+            "text": "Branded in CloudMyTribe teal and orange, with large, readable type.",
+            "list": true
+          },
+          {
+            "text": "Plain language throughout, with technical terms explained the first time they appear.",
+            "list": true
+          },
+          {
+            "text": "Every statistic is cited on the page (Gartner, IBM Cost of a Data Breach Report 2025, US Office of the Comptroller of the Currency).",
+            "list": true
+          },
+          {
+            "text": "Fully responsive and keyboard accessible.",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Scenario-based learning, practice with immediate feedback, and Kirkpatrick Levels 1 and 2 built in through the knowledge check and commitment.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Claude, HTML, CSS and JavaScript.",
+            "list": false
+          }
+        ]
+      }
+    ]
+  },
+  "cozy-earth": {
+    "title": "Cozy Earth Ambassador Training: an interactive retail sales module",
+    "subtitle": "Learning experience design · Retail and sales enablement",
+    "meta": [
+      "My role: Learning experience designer. I handled the learning design, scripting, interaction design, visual design and the introduction video.",
+      "Audience: Brand ambassadors selling the Ribbed Terry Bath Collection in-store at Costco",
+      "Format: About 20 minutes, self-paced, mobile-friendly, built as a scrolling interactive module (Rise-style)."
+    ],
+    "card": "",
+    "link": "https://claude.ai/artifact/59AWqikFZJc3BF6NynHrwR",
+    "sections": [
+      {
+        "heading": "THE CHALLENGE",
+        "items": [
+          {
+            "text": "Brand ambassadors often start a shift after a quick product sheet and a pep talk. They know the price, but not how to talk about value, handle questions or set up a display that looks premium. The goal was to get them confident and selling from day one.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "MY APPROACH",
+        "items": [
+          {
+            "text": "I designed the training around practice, not reading. Ambassadors explore the product, rehearse the exact words to use, and make decisions in realistic situations before they meet a real customer. The visual design mirrors the brand: calm, warm and premium, so the training itself models the \"life-changing luxury\" experience they are expected to deliver.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "WHAT I BUILT",
+        "items": [
+          {
+            "text": "Clickable hotspots on a real robe photo, each feature paired with a \"Say it\" line for customers",
+            "list": true
+          },
+          {
+            "text": "Product flip cards with prices, item numbers and who each piece suits",
+            "list": true
+          },
+          {
+            "text": "A price challenge: choose the answer that anchors value, not just the number",
+            "list": true
+          },
+          {
+            "text": "A branching role-play through the four-step sales model (Engage, Discover, Educate, Close) with coaching on every choice",
+            "list": true
+          },
+          {
+            "text": "A sequencing activity for the booth and clothing rack setup",
+            "list": true
+          },
+          {
+            "text": "Drag-and-drop care instructions (do or don't)",
+            "list": true
+          },
+          {
+            "text": "True or false customer FAQs, each with the answer to give",
+            "list": true
+          },
+          {
+            "text": "A knowledge check with explained feedback and a final commitment: the ambassador's own opening line",
+            "list": true
+          },
+          {
+            "text": "An introduction video welcoming ambassadors to the brand",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "OUTCOME",
+        "items": [
+          {
+            "text": "Ambassadors leave able to present the collection, communicate features and benefits, handle common questions, set up a premium booth and guide customers to a purchase without pressure.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Canva, Claude",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Scenario-based learning, practice-first design, Bloom's Taxonomy",
+            "list": false
+          }
+        ]
+      }
+    ]
+  },
+  "find-your-spark": {
+    "title": "Find Your Spark: a self-discovery quest for teens",
+    "subtitle": "Learning experience design · Nova Pioneer PSP prototype",
+    "meta": [
+      "My role: Learning experience designer. I handled concept, learning design, scriptwriting, visual design and the interactive prototype.",
+      "Audience: Secondary learners aged 13 to 17 in Kenya and South Africa",
+      "Format: 22-minute mobile-first quest with video, an AI coach and peer sharing"
+    ],
+    "card": "",
+    "link": "",
+    "sections": [
+      {
+        "heading": "THE CHALLENGE",
+        "items": [
+          {
+            "text": "Teens are asked \"What do you want to be?\" long before they know what they enjoy. Career quizzes feel like exams, so many switch off.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "MY APPROACH",
+        "items": [
+          {
+            "text": "I flipped the question. Instead of choosing a path, learners spot their \"sparks\", the moments when they feel most like themselves. The design is strengths-based and follows Kolb's experiential cycle: notice, reflect, act. It's framed as a 3-level game, written in teen language, and styled like a personal scrapbook so it feels like theirs, not school's.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "WHAT I BUILT",
+        "items": [
+          {
+            "text": "A 3-level learning journey: Spot My Spark, Mirror Moments, My Next Move",
+            "list": true
+          },
+          {
+            "text": "A 60-second video script set in Nairobi",
+            "list": true
+          },
+          {
+            "text": "A vibe-check quiz and a personalised \"Spark Snapshot\" card",
+            "list": true
+          },
+          {
+            "text": "Safety guardrails for an AI coach working with young people: no personal data, a clear route to a trusted adult, no labelling, private journals",
+            "list": true
+          },
+          {
+            "text": "An evaluation plan across three levels: reaction, learning and behaviour change",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "OUTCOME",
+        "items": [
+          {
+            "text": "Learners leave with 2 to 3 named strengths, real proof for each, and one dated next step.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Canva, Lovable, Vercel, ChatGPT, Claude, Miro",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Kolb's Experiential Learning Cycle, strengths-based design, Kirkpatrick Model",
+            "list": false
+          }
+        ]
+      }
+    ]
+  },
+  "construction-risk": {
+    "title": "Why Do Construction Projects Fail? An interactive e-learning module",
+    "subtitle": "Learning experience design · Case-based scenario learning",
+    "meta": [
+      "My role: Learning experience designer. I handled the learning design, research and fact-checking, interaction design and visual design.",
+      "Audience: Construction professionals, contractors and business owners who manage projects but are new to formal risk thinking",
+      "Format: About 25 minutes, self-paced, mobile-friendly, built as a scrolling interactive module (Rise-style)."
+    ],
+    "card": "",
+    "link": "https://claude.ai/artifact/3V5oWjvZh67ewFUhwqhdPV",
+    "sections": [
+      {
+        "heading": "THE CHALLENGE",
+        "items": [
+          {
+            "text": "Construction projects fail at a shocking rate, yet most training on risk is dry and abstract. Learners nod along to \"plan better\" and change nothing. I needed them to feel how small, ordinary decisions add up to disaster.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "MY APPROACH",
+        "items": [
+          {
+            "text": "I built the module around one real, well-documented event: the 2021 collapse of Champlain Towers South in Surfside, Florida. Learners predict, sort and explore before they are told. Every interaction asks them to do something, not just read. Objectives follow Bloom's taxonomy, moving from describing and identifying to analysing and applying.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "WHAT I BUILT",
+        "items": [
+          {
+            "text": "\"Guess the stat\" slider: learners predict how many megaprojects go over budget, then compare their guess with the real figure",
+            "list": true
+          },
+          {
+            "text": "Photo flashcards for the five root causes of failure, each flipping to a real on-site example",
+            "list": true
+          },
+          {
+            "text": "Drag-and-drop sorting: learners match five site reports to the cause behind them, with instant feedback",
+            "list": true
+          },
+          {
+            "text": "A clickable cross-section of the building with hotspots revealing what failed, where and when",
+            "list": true
+          },
+          {
+            "text": "A swipeable case timeline, from the 2018 warning to the 2021 collapse",
+            "list": true
+          },
+          {
+            "text": "A \"time slider\" showing how the building ran out of margin for error, based on NIST's June 2026 findings",
+            "list": true
+          },
+          {
+            "text": "Accordion principles linked back to the case, a knowledge check with explained feedback, and a personal commitment at the end",
+            "list": true
+          }
+        ]
+      },
+      {
+        "heading": "ACCURACY",
+        "items": [
+          {
+            "text": "Every figure is sourced (McKinsey & Company; McKinsey Global Institute; NBC News, NPR and AP reporting). The case reflects the US National Institute of Standards and Technology (NIST) technical findings published in June 2026.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "OUTCOME",
+        "items": [
+          {
+            "text": "Learners leave able to name the five root causes, explain how they combined in a real collapse, and commit to one action using three principles: assess early, communicate openly, act on warnings.",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Tools",
+        "items": [
+          {
+            "text": "Canva, Claude",
+            "list": false
+          }
+        ]
+      },
+      {
+        "heading": "Frameworks",
+        "items": [
+          {
+            "text": "Bloom's Taxonomy, case-based learning, scenario-based practice",
+            "list": false
+          }
+        ]
+      }
+    ]
+  }
+};
+type AuthoredSlug = keyof typeof authoredCases;
+function AuthoredCase({slug}:{slug:AuthoredSlug}) {
+ const d=authoredCases[slug];
+ return <main className="case"><Link className="caseBack" to="/#demos">← Portfolio</Link><section className="caseHero"><p className="index">LEARNING DEMONSTRATION</p><p className="caseType">{d.subtitle}</p><h1>{d.title}</h1><CourseCover slug={slug} title={d.title}/>{d.card&&<p className="caseLead">{d.card}</p>}{d.link&&<a href={d.link} target="_blank" rel="noopener noreferrer">Launch interactive module ↗</a>}</section>{d.meta.length>0&&<section className="caseFacts">{d.meta.map((m,i)=><div key={i}><p>{m}</p></div>)}</section>}{d.sections.map((section,i)=><React.Fragment key={section.heading}><section className="caseStory"><aside>{String(i+1).padStart(2,'0')} / {section.heading.toUpperCase()}</aside><div><h2>{section.heading}</h2>{section.items.every(x=>x.list)?<ul style={{paddingLeft:'1.3em',lineHeight:1.7}}>{section.items.map((x,j)=><li key={j} style={{marginBottom:'12px'}}>{x.text}</li>)}</ul>:section.items.map((x,j)=><p key={j}>{x.text}</p>)}{section.heading.toLowerCase()==='outcome'&&<small>Intended learning outcomes; measured results are not reported.</small>}</div></section>{/^(Interactions|Levels and interactions|What makes it state of the art|WHAT I BUILT)$/.test(section.heading)&&<CourseGallery key={slug} slug={slug}/>}</React.Fragment>)}<section className="caseOutcome"><Link to="/#demos">Explore more work →</Link></section></main>
+}
+function DemoCase({d}:{d:Demo}){return <AuthoredCase key={d[0]} slug={d[0] as AuthoredSlug}/>}
+function ConstructionCase(){return <AuthoredCase slug="construction-risk"/>}
 function Practice({n,title,copy,tools}:{n:string,title:string,copy:string,tools:string}){return <article><span>{n}</span><h3>{title}</h3><p>{copy}</p><small>{tools}</small></article>}function Step({n,t,c}:{n:string,t:string,c:string}){return <div><span>{n}</span><h3>{t}</h3><p>{c}</p></div>}createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App/></BrowserRouter></React.StrictMode>);
