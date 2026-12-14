@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why construction projects fail</title>
+<meta name="claude:search" content="An interactive e-learning module on why construction projects fail, built like a Rise course. Learners guess statistics, flip illustrated flashcards, sort scenarios by drag and drop, explore a clickable building cross-section, scroll a timeline and take a knowledge check. It is styled like a construction site at dusk, with photographs, blueprint blue and safety yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#151615);--ink:light-dark(#1b1c1d,#ecebe7);--soft:light-dark(#4b4d50,#b9b8b2);--card:light-dark(#f8f7f4,#202120);--line:light-dark(#c9c7c0,#3a3b39);--con:light-dark(#d8d8d4,#1d1e1d);--blue:#1f5fa8;--blued:#174a85;--yel:#ffd400;--ok:light-dark(#1d6b3a,#7fd49b);--bad:light-dark(#a3301a,#ff9b85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:30px;font-weight:600}
+p{margin:0}.band{padding:clamp(48px,7vw,104px) max(5vw,16px);position:relative}.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:22px;color:var(--soft);max-width:62ch;margin-top:14px}.note{font-size:18px;color:var(--soft)}
+button{font:600 18px Barlow,Arial,sans-serif;cursor:pointer;min-height:44px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 20px}
+.btn{display:inline-flex;align-items:center;font:600 18px Barlow,Arial,sans-serif;min-height:44px;border-radius:4px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 20px;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink)}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:var(--blue)}.blue a{color:#fff}
+.hz{height:22px;background:repeating-linear-gradient(-45deg,#ffd400 0 22px,#14161a 22px 44px);position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#tape{position:fixed;top:0;left:0;right:0;height:14px;z-index:50;background:var(--yel);background-image:repeating-linear-gradient(90deg,#1b1c1d 0 2px,transparent 2px 40px),repeating-linear-gradient(90deg,#1b1c1d 0 1px,transparent 1px 8px);background-size:100% 100%,100% 6px;background-repeat:no-repeat;box-shadow:0 1px 0 #1b1c1d}
+#tapefill{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue);mix-blend-mode:multiply}
+#tapelabel{position:fixed;top:18px;right:12px;z-index:50;font:600 13px Barlow;background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:3px}
+</style>
+<div id="tape" aria-hidden="true"><div id="tapefill"></div></div>
+<p id="tapelabel" aria-live="polite">0% built</p>
+
+<!-- HERO -->
+<style>
+.hero{background:#14161a;color:#f2f1ec;overflow:visible;padding-bottom:0;z-index:2;min-height:clamp(560px,78vh,760px);display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,18,.96) 0%,rgba(14,15,18,.88) 45%,rgba(14,15,18,.5) 100%)}
+.hero .wrap{position:relative;width:100%}
+.hero .lead{color:#d8d7d0}.hero .kicker{color:#d8d7d0!important}.hero .meta span{border-color:#f2f1ec}
+.hero .btn{background:var(--yel);color:#1b1c1d;border-color:var(--yel)}.hero .btn.ghost{background:transparent;color:#f2f1ec;border-color:#f2f1ec}
+.hero .wrap>div{max-width:640px}
+.hero h1{font-size:clamp(52px,8vw,104px);letter-spacing:-1px}
+.hero .kicker{font-weight:600;color:var(--soft);margin-bottom:18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.meta span{border:2px solid var(--ink);padding:5px 12px;font-weight:600;font-size:17px;border-radius:3px}
+.hero .go{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;padding-bottom:96px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .shade{background:rgba(14,15,18,.88)}.hero .go{padding-bottom:64px}}
+</style>
+<header class="band hero">
+<img class="bg" src="img/hero-site.jpg" alt="Two site engineers in hard hats look up at a tower crane lifting a concrete beam at sunset">
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<div>
+<p class="kicker">Course module · Construction and project management · About 25 minutes</p>
+<h1>Why do construction projects fail?</h1>
+<p class="lead">Most projects don’t fail in one dramatic moment. They fail slowly, through decisions nobody questions. In this module you’ll learn to spot those decisions before they become disasters.</p>
+<div class="meta"><span>Flashcards</span><span>Drag and drop</span><span>Explore a building</span><span>Knowledge check</span></div>
+<div class="go"><a class="btn" href="#objectives">Start the module</a><a class="btn ghost" href="#case">Jump to the case study</a></div>
+</div>
+</div>
+</header>
+
+<!-- OBJECTIVES: the sign hangs from a cable that starts in the hero -->
+<style>
+.obj{background:var(--bg);padding-top:0}
+.sign{position:relative;margin:0 0 0 auto;max-width:620px;background:var(--yel);color:#1b1c1d;border:3px solid #1b1c1d;padding:34px 34px 30px;transform:rotate(-1.5deg);transform-origin:50% -300px;box-shadow:10px 10px 0 rgba(27,28,29,.16)}
+.sign::before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:300px;background:linear-gradient(#f2f1ec 0 60%,#1b1c1d 60%)}
+.sign::after{content:"";position:absolute;left:calc(50% - 9px);top:-14px;width:18px;height:18px;border-radius:50%;border:3px solid #1b1c1d;background:var(--yel)}
+.sign h2{font-size:clamp(30px,4vw,40px)}.sign ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.sign li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:20px}
+.sign li b{font-family:'Barlow Condensed';font-size:23px}
+.box{width:24px;height:24px;border:3px solid #1b1c1d;border-radius:3px;margin-top:2px;display:grid;place-items:center;font-weight:700}
+.box.done{background:#1b1c1d;color:var(--yel)}
+.obj .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:-40px;position:relative;z-index:3}
+.vid{display:flex;gap:18px;align-items:center;margin-top:150px;padding:22px;border:2px solid var(--ink);border-radius:4px;text-decoration:none;color:var(--ink);background:var(--card)}
+.play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+@media(max-width:860px){.obj .wrap{grid-template-columns:1fr}.vid{margin-top:20px}.sign{transform:none;margin-top:60px}.sign::before{height:70px}}
+</style>
+<section class="band obj" id="objectives">
+<div class="wrap">
+<div>
+<a class="vid" href="https://drive.google.com/file/d/1GbW4XsGazIgFhCfgHN-6SiymEC32Yw_D/view?usp=sharing">
+<span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
+<span><b style="font-family:'Barlow Condensed';font-size:26px;display:block;line-height:1.1">Watch first: the introduction video</b><span class="note">A short scene-setter. As you watch, note one cause you’ve seen on a real project.</span></span>
+</a>
+</div>
+<div class="sign" role="region" aria-label="Learning objectives">
+<h2>By the end, you’ll be able to</h2>
+<ul id="objlist">
+<li><span class="box" data-o="0"></span><span><b>Describe</b> how often construction projects run over time and budget.</span></li>
+<li><span class="box" data-o="1"></span><span><b>Identify</b> the five root causes behind most failures.</span></li>
+<li><span class="box" data-o="2"></span><span><b>Analyse</b> how failures stacked up in a real collapse.</span></li>
+<li><span class="box" data-o="3"></span><span><b>Apply</b> three principles to your own projects.</span></li>
+</ul>
+<p class="note" style="color:#1b1c1d;margin-top:14px">Boxes tick themselves as you complete each part.</p>
+</div>
+</div>
+</section>
+
+<!-- SCALE -->
+<div class="hz" aria-hidden="true"></div>
+<style>
+.scale{color:#f2f1ec;background:#14161a;overflow:hidden}
+.scale .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
+.scale .wrap{position:relative}.scale .lead{color:#c9c8c1}
+.guess{margin-top:34px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;background:rgba(20,22,26,.94);border:2px solid #f2f1ec;padding:28px;border-radius:4px}
+.guess label{font-weight:600;font-size:23px}
+input[type=range]{width:100%;accent-color:var(--yel);height:44px}
+.gnum{font-family:'Barlow Condensed';font-size:64px;font-weight:700;color:var(--yel)}
+.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:120px 1fr 60px;gap:10px;align-items:center;font-weight:600}
+.track{height:22px;background:#2b2d31;border-radius:2px;overflow:hidden}.fill{height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.stat{border-top:3px solid var(--yel);padding-top:14px}.stat b{font-family:'Barlow Condensed';font-size:clamp(54px,7vw,84px);line-height:1;color:var(--yel);display:block}
+.stat p{color:#d8d7d0}
+.hidden{display:none}
+@media(max-width:760px){.guess,.stats{grid-template-columns:1fr}}
+</style>
+<section class="band scale" id="scale">
+<img class="bgimg" src="img/crane-city.jpg" alt="">
+<div class="wrap">
+<h2>Failure is the norm, not the exception</h2>
+<p class="lead">Before we show you the numbers, make a guess.</p>
+<div class="guess">
+<div>
+<label for="g">What share of megaprojects (worth $1 billion or more) go more than 30% over budget?</label>
+<input id="g" type="range" min="0" max="100" value="40" aria-describedby="gout">
+<p class="gnum"><span id="gout">40</span>%</p>
+<button id="reveal" style="background:var(--yel);color:#1b1c1d;border-color:var(--yel)">Lock in my guess</button>
+</div>
+<div class="bars" aria-live="polite">
+<div class="barrow"><span>Your guess</span><div class="track"><div class="fill" id="fg" style="background:#9fa3ab"></div></div><span id="fgt"></span></div>
+<div class="barrow"><span>Reality</span><div class="track"><div class="fill" id="fr" style="background:var(--yel)"></div></div><span id="frt"></span></div>
+<p id="gmsg" class="note" style="color:#d8d7d0;min-height:48px"></p>
+</div>
+</div>
+<div class="stats hidden" id="stats">
+<div class="stat"><b>98%</b><p>of megaprojects run more than 30% over budget.</p></div>
+<div class="stat"><b>77%</b><p>of megaprojects finish at least 40% late.</p></div>
+<div class="stat"><b>$1.6T</b><p>in value lost every year because construction productivity lags the wider economy.</p></div>
+</div>
+<p class="note" style="color:#b9b8b2;margin-top:26px">Sources: McKinsey &amp; Company, “The construction productivity imperative”; McKinsey Global Institute, “Reinventing construction” (2017).</p>
+</div>
+</section>
+
+<!-- FLASHCARDS -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
+.flip{perspective:1000px;height:400px;background:none;border:0;padding:0;color:inherit;text-align:left;min-height:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:4px;padding:18px;display:flex;flex-direction:column}
+.front{background:var(--card);padding:0;overflow:hidden}.front img{width:100%;height:230px;object-fit:cover;display:block;border-bottom:4px solid var(--yel)}.front h3,.front .note{padding:0 16px}.front .note{padding-bottom:16px}
+.front h3{margin-top:auto;font-size:28px}.front .note{margin-top:6px}
+.back{background:var(--blue);color:#fff;transform:rotateY(180deg);font-size:20px;gap:12px;padding:26px}
+.back b{font-family:'Barlow Condensed';font-size:30px;line-height:1.05}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="causes">
+<div class="wrap">
+<h2>The five causes behind most failures</h2>
+<p class="lead">Tap each card to flip it. Learn what the cause is and what it looks like on site.</p>
+<div class="cards" id="cards"></div>
+<p class="note" style="margin-top:14px" id="flipcount">0 of 5 cards flipped</p>
+</div>
+</section>
+
+<!-- DRAG AND DROP -->
+<style>
+.dnd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;margin-top:30px}
+.pool{display:grid;gap:10px;align-content:start;min-height:120px;border:2px dashed var(--line);border-radius:4px;padding:12px}
+.chip{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:12px 14px;font-size:18px;cursor:grab;user-select:none;touch-action:none}
+.chip.sel{background:var(--yel);color:#1b1c1d}.chip.right{border-color:var(--ok)}.chip.wrong{border-color:var(--bad)}
+.chip .mark{display:block;font-size:16px;font-weight:700;margin-top:4px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.zone{border:2px solid var(--ink);border-radius:4px;padding:12px;min-height:110px;background:var(--con);display:grid;gap:8px;align-content:start}
+.zone.over{background:var(--yel);color:#1b1c1d}.zone h3{font-size:24px}
+.dndbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+@media(max-width:860px){.dnd{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sort" style="background:var(--con)">
+<div class="wrap">
+<h2>Your turn: sort the site reports</h2>
+<p class="lead">Five reports have landed on your desk. Drag each one to the cause behind it. On a phone, tap a report, then tap a cause.</p>
+<div class="dnd">
+<div class="pool" id="pool" aria-label="Site reports to sort"></div>
+<div class="zones" id="zones"></div>
+</div>
+<div class="dndbar"><button id="check">Check my answers</button><button class="ghost" id="reset">Start again</button><p id="dndmsg" aria-live="polite" style="font-weight:600"></p></div>
+</div>
+</section>
+
+<!-- CASE STUDY + HOTSPOT -->
+<div class="hz" aria-hidden="true"></div>
+<style>
+.blue{background:var(--blue);color:#fff;overflow:hidden}
+.blue .lead{color:#dfe9f6}
+.blue::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+.blue .wrap{position:relative}
+.caseh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.caseh h2{font-size:clamp(44px,7vw,84px)}
+.fact{display:flex;gap:28px;flex-wrap:wrap;margin-top:18px}.fact b{font-family:'Barlow Condensed';font-size:44px;display:block;line-height:1}
+.vid2{display:flex;gap:16px;align-items:center;color:#fff;text-decoration:none;border:2px solid #fff;padding:18px;border-radius:4px}
+.vid2 .play{background:#fff}
+.hot{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:relative;border:2px solid #fff;border-radius:4px;background:var(--blued)}
+.stage svg{display:block;width:100%;height:auto}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #1b1c1d;background:var(--yel);color:#1b1c1d;font:700 18px Barlow;padding:0;display:grid;place-items:center;animation:pulse 2s infinite}
+.pin.seen{background:#fff;animation:none}.pin[aria-pressed=true]{outline:4px solid #fff;outline-offset:3px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,212,0,.7)}70%{box-shadow:0 0 0 16px rgba(255,212,0,0)}100%{box-shadow:0 0 0 0 rgba(255,212,0,0)}}
+.panel{background:#fff;color:#1b1c1d;border-radius:4px;padding:24px;min-height:260px}
+.panel h3{font-size:34px}.panel{font-size:20px}.panel p{margin-top:10px}.panel .note{color:#4b4d50}
+@media(max-width:860px){.caseh,.hot{grid-template-columns:1fr}}
+</style>
+<section class="band blue" id="case">
+<div class="wrap">
+<div class="caseh">
+<div>
+<p style="font-weight:600;color:#dfe9f6">Case study · Surfside, Florida · 24 June 2021</p>
+<h2 style="margin-top:10px">Champlain Towers South</h2>
+<p class="lead">In the middle of the night, most of a 12-storey beachfront condominium collapsed. It became one of the deadliest building collapses in US history.</p>
+<div class="fact"><span><b>98</b>lives lost</span><span><b>40</b>years standing</span><span><b>3</b>years after the warning</span></div>
+</div>
+<a class="vid2" href="https://drive.google.com/file/d/1K-sC763yBRCVnxDAtPPpTauS_cLAnETC/view?usp=sharing"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="var(--blue)"/></svg></span><span><b style="font-family:'Barlow Condensed';font-size:24px;display:block;line-height:1.1">Watch the case study simulation</b><span style="color:#dfe9f6;font-size:17px">Watch it before you explore the building below.</span></span></a>
+</div>
+<h3 style="margin-top:48px;font-size:32px">Explore the building</h3>
+<p style="color:#dfe9f6;margin-top:6px">Tap each yellow marker on the cross-section. <span id="hotcount">0 of 4 explored.</span></p>
+<div class="hot">
+<div class="stage" id="stage">
+<svg viewBox="0 0 800 470" role="img" aria-label="Simplified cross-section of Champlain Towers South: the tower on the left, a flat pool deck on the right, and an underground garage beneath both, with the ocean beyond">
+<g stroke="#fff" stroke-width="2" fill="none" opacity=".9">
+<rect x="70" y="40" width="300" height="300"/>
+<path d="M70 65h300M70 90h300M70 115h300M70 140h300M70 165h300M70 190h300M70 215h300M70 240h300M70 265h300M70 290h300M70 315h300"/>
+<path d="M130 40v300M190 40v300M250 40v300M310 40v300" opacity=".5"/>
+<path d="M370 300h280v40H370"/>
+<path d="M420 300v-18h30v18M560 300v-18h40v18"/>
+<rect x="470" y="288" width="70" height="12"/>
+<path d="M40 340h640M40 340v80h640v-80"/>
+<path d="M120 340v80M200 340v80M280 340v80M360 340v80M440 340v80M520 340v80M600 340v80" stroke-width="3"/>
+<path d="M650 330c20-6 40 6 60 0s40-6 60 0M660 350c20-6 40 6 60 0s40-6 60 0" opacity=".7"/>
+</g>
+<g fill="#7fc4ff" opacity=".85"><ellipse cx="410" cy="299" rx="22" ry="3"/><ellipse cx="505" cy="299" rx="28" ry="3"/><ellipse cx="625" cy="299" rx="18" ry="3"/></g>
+<rect x="70" y="40" width="300" height="300" fill="#fff" opacity=".06"/>
+<g font-family="Barlow" font-size="15" fill="#dfe9f6"><text x="80" y="30">Tower, 12 storeys</text><text x="470" y="280">Pool</text><text x="560" y="322">Pool deck</text><text x="48" y="440">Underground garage</text><text x="700" y="318">Ocean</text></g>
+</svg>
+</div>
+<div class="panel" id="panel" aria-live="polite"><h3>Start exploring</h3><p>Each marker shows one part of the story: what went wrong, and when.</p><p class="note">This is a simplified drawing, not to scale.</p></div>
+</div>
+</div>
+</section>
+
+<!-- TIMELINE CAROUSEL -->
+<style>
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,420px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:28px}
+.tl article{scroll-snap-align:start;background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:10px;min-height:300px;position:relative}
+.tl .yr{font-family:'Barlow Condensed';font-size:44px;font-weight:700;line-height:1}
+.tl article:last-child{background:var(--ink);color:var(--bg)}
+.tl .tag{align-self:flex-start;font-size:16px;font-weight:700;padding:2px 8px;border-radius:3px;background:var(--yel);color:#1b1c1d}
+.tlnav{display:flex;gap:10px;margin-top:8px}
+.ruler{height:16px;margin-top:22px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12px);background-size:100% 100%,100% 8px;background-repeat:no-repeat;border-top:2px solid var(--ink)}
+</style>
+<section class="band" id="timeline">
+<div class="wrap">
+<h2>Three years of warnings</h2>
+<p class="lead">Swipe or use the arrows to move through the timeline. Notice how long the danger was known.</p>
+<div class="ruler" aria-hidden="true"></div>
+<div class="tl" id="tl" tabindex="0" aria-label="Timeline, scroll sideways">
+<article><span class="yr">1981</span><p>The 12-storey building is completed on the Surfside beachfront.</p><span class="tag" style="margin-top:auto">Built</span></article>
+<article><span class="yr">Oct 2018</span><p>An engineer’s report warns of “major structural damage” under the pool deck. Its waterproofing had failed and water could not drain.</p><span class="tag" style="margin-top:auto">Warning</span></article>
+<article><span class="yr">2018 to 2020</span><p>Repairs are estimated at over $9M. The reserve fund holds $777K. The board delays while owners disagree over who should pay.</p><span class="tag" style="margin-top:auto">Delay</span></article>
+<article><span class="yr">April 2021</span><p>The board tells residents the damage has got significantly worse. The repair bill has grown to about $15M.</p><span class="tag" style="margin-top:auto">Worse</span></article>
+<article><span class="yr">Early June 2021</span><p>Investigators later found that slab connections under the pool deck began to fail around now, weeks before anyone saw it.</p><span class="tag" style="margin-top:auto">Failing</span></article>
+<article><span class="yr">24 June 2021</span><p>Most of the building collapses at about 1:20 a.m. 98 people die.</p><span class="tag" style="margin-top:auto">Collapse</span></article>
+</div>
+<div class="tlnav"><button class="ghost" id="prev" aria-label="Previous">Previous</button><button id="next" aria-label="Next">Next</button></div>
+<p class="note" style="margin-top:14px">Sources: NBC News, NPR and Associated Press reporting on board documents and the 2018 Morabito Consultants report; NIST technical findings (June 2026).</p>
+</div>
+</section>
+
+<!-- MARGIN SLIDER -->
+<style>
+.margin{background:#121315 url(img/column.jpg) 70% center/cover;color:#f2f1ec}
+.margin::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,19,21,.96) 0%,rgba(18,19,21,.92) 55%,rgba(18,19,21,.8) 100%)}
+.margin .wrap{position:relative}.margin .lead{color:#d0cfc8}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:30px;align-items:center}
+.gauge{display:grid;gap:16px}.glab{display:flex;justify-content:space-between;font-weight:600}
+.gt{height:34px;background:#2b2d31;border-radius:2px;position:relative;overflow:hidden}
+.gt div{position:absolute;inset:0 auto 0 0;transition:width .5s}
+.yrbig{font-family:'Barlow Condensed';font-size:72px;font-weight:700;color:var(--yel);line-height:1}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}
+</style>
+<section class="band margin" id="findings">
+<div class="wrap">
+<h2>What investigators found</h2>
+<p class="lead">In June 2026, the US National Institute of Standards and Technology (NIST) published its technical findings. Drag through the years to see how the building ran out of room for error.</p>
+<div class="sim">
+<div>
+<p class="yrbig" id="yr">1981</p>
+<label for="years" style="font-weight:600">Move through time</label>
+<input id="years" type="range" min="0" max="4" value="0" step="1">
+<p id="yrtext" style="font-size:19px;margin-top:10px;min-height:90px" aria-live="polite"></p>
+</div>
+<div class="gauge">
+<div><div class="glab"><span>What the structure could carry</span><span id="capt"></span></div><div class="gt"><div id="cap" style="background:#9fa3ab"></div></div></div>
+<div><div class="glab"><span>What it was asked to carry</span><span id="loadt"></span></div><div class="gt"><div id="load" style="background:var(--yel)"></div></div></div>
+<p class="note" style="color:#b9b8b2">Illustration of the idea, not measured values.</p>
+</div>
+</div>
+<p class="note" style="color:#b9b8b2;margin-top:20px">Source: NIST National Construction Safety Team, technical findings on the partial collapse of Champlain Towers South (June 2026).</p>
+</div>
+</section>
+
+<!-- TAKEAWAY: quote band -->
+<div class="hz" aria-hidden="true"></div>
+<style>
+.quote{background:var(--yel);color:#1b1c1d;padding-right:0;padding-block:0}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:stretch;max-width:none}
+.quote .txt{padding-block:clamp(48px,7vw,104px);align-self:center}.quote img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+@media(max-width:860px){.quote{padding-right:max(5vw,16px)}.quote .wrap{grid-template-columns:1fr}.quote img{min-height:260px;margin-bottom:40px}}
+.quote p.qt{font-family:'Barlow Condensed';font-weight:700;font-size:clamp(38px,6vw,76px);line-height:1.02;max-width:20ch}
+</style>
+<section class="band quote" id="takeaway">
+<div class="wrap">
+<div class="txt">
+<p class="qt">Construction failures are rarely accidents. They are systems failing in slow motion.</p>
+<p style="font-size:20px;margin-top:20px;max-width:56ch">Prevention starts with education, transparency and accountability at every stage of a project.</p>
+</div>
+<img src="img/hardhat.jpg" alt="A yellow hard hat, safety glasses and blueprints resting on concrete at a construction site at sunset">
+</div>
+</section>
+
+<!-- PRINCIPLES: accordion -->
+<style>
+.acc{margin-top:28px;display:grid;gap:12px}
+.acc details{border:2px solid var(--ink);border-radius:4px;background:var(--card)}
+.acc summary{cursor:pointer;list-style:none;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Barlow Condensed';font-size:34px;font-weight:700;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-size:36px;line-height:1}.acc details[open] summary::after{content:"−"}
+.acc .bd{padding:0 22px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.acc .incase{background:var(--con);padding:16px;border-radius:4px}
+@media(max-width:700px){.acc .bd{grid-template-columns:1fr}}
+</style>
+<section class="band" id="principles">
+<div class="wrap">
+<h2>Three principles for safer projects</h2>
+<p class="lead">Open each principle to see what it means, and how it was missed at Champlain Towers South.</p>
+<div class="acc" id="acc">
+<details><summary>Assess early</summary><div class="bd"><p>Find risks before the first brick is laid, and put money aside for them. Plan for maintenance over the whole life of the building, not just the build.</p><p class="incase"><b>In the case:</b> no professional reserve study since at least 2016, so when repairs were needed, the money wasn’t there.</p></div></details>
+<details><summary>Communicate openly</summary><div class="bd"><p>Share concerns early, in plain language, with everyone who makes decisions. A warning nobody understands is not a warning.</p><p class="incase"><b>In the case:</b> owners argued about cost and who should pay, without a shared sense of how dangerous the damage was.</p></div></details>
+<details><summary>Act on warnings</summary><div class="bd"><p>Deferred maintenance is deferred disaster. When an expert flags a risk, set a deadline and an owner for the fix.</p><p class="incase"><b>In the case:</b> the 2018 warning waited almost three years for action. By then, the damage had grown.</p></div></details>
+</div>
+</div>
+</section>
+
+<!-- KNOWLEDGE CHECK -->
+<style>
+.qs{display:grid;gap:22px;margin-top:28px}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:4px;padding:24px}
+.q h3{font-size:28px}.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:500}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.fb{margin-top:12px;font-weight:500}
+</style>
+<section class="band" id="quiz" style="background:var(--con)">
+<div class="wrap">
+<h2>Knowledge check</h2>
+<p class="lead">Choose an answer to get instant feedback.</p>
+<div class="qs" id="qs"></div>
+<p id="score" style="font-family:'Barlow Condensed';font-size:30px;font-weight:700;margin-top:22px" aria-live="polite"></p>
+</div>
+</section>
+
+<!-- COMPLETE -->
+<div class="hz" aria-hidden="true"></div>
+<style>
+.done{background:#14161a;color:#f2f1ec}
+.done .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+.done h2{font-size:clamp(52px,8vw,96px);color:var(--yel)}
+.sum{display:grid;gap:14px}.sum p{border-top:2px solid #3a3b39;padding-top:12px;color:#d0cfc8}.sum b{color:#f2f1ec;font-family:'Barlow Condensed';font-size:28px;display:block}
+textarea{width:100%;min-height:110px;font:16px Barlow;padding:12px;border-radius:4px;border:2px solid #f2f1ec;background:#202120;color:#f2f1ec;margin-top:8px}
+@media(max-width:860px){.done .grid{grid-template-columns:1fr}}
+</style>
+<section class="band done" id="done">
+<div class="wrap grid">
+<div>
+<p style="font-weight:600;color:#b9b8b2">Module complete</p>
+<h2>Well done.</h2>
+<p style="margin-top:14px;font-size:19px;color:#d0cfc8">Before you go, make one commitment.</p>
+<label for="commit" style="display:block;margin-top:20px;font-weight:600">One thing I’ll do on my next project to assess early, communicate openly or act on warnings:</label>
+<textarea id="commit" placeholder="For example: ask for a written risk register before we sign the schedule."></textarea>
+<p class="note" style="color:#b9b8b2" id="saved">Saved in this browser only.</p>
+</div>
+<div class="sum">
+<p><b>The scale of failure</b>98% of megaprojects run more than 30% over budget, and 77% finish at least 40% late.</p>
+<p><b>Five root causes</b>Poor planning, budget mismanagement, weak communication, design failures and risk blindness.</p>
+<p><b>A real case</b>At Champlain Towers South, design, maintenance, finance and oversight failures stacked up over 40 years.</p>
+<p><b>Three principles</b>Assess early. Communicate openly. Act on warnings.</p>
+</div>
+</div>
+</section>
+
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:2px solid var(--line);font-size:17px;color:var(--soft)}
+</style>
+<footer><div class="wrap">Instructional design sample by Tessa Angelika Mmaitsi · <a href="https://tessaangelika.com">tessaangelika.com</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const done=new Set();
+function tick(i){done.add(i);const b=document.querySelector('.box[data-o="'+i+'"]');if(b){b.classList.add('done');b.textContent='✓';b.setAttribute('aria-label','Done')}}
+
+/* progress tape */
+function prog(){const h=document.documentElement;const p=Math.min(100,Math.round(h.scrollTop/(h.scrollHeight-h.clientHeight)*100))||0;$('#tapefill').style.width=p+'%';$('#tapelabel').textContent=p+'% built'}
+addEventListener('scroll',prog,{passive:true});prog();
+
+/* guess */
+const g=$('#g');g.addEventListener('input',()=>$('#gout').textContent=g.value);
+$('#reveal').addEventListener('click',()=>{const v=+g.value;$('#fg').style.width=v+'%';$('#fgt').textContent=v+'%';$('#fr').style.width='98%';$('#frt').textContent='98%';
+const d=98-v;$('#gmsg').textContent=d<=5?'Spot on. You already know how common overruns are.':'You were '+d+' points under. Most people guess far lower. Overruns are the rule, not the exception.';
+$('#stats').classList.remove('hidden');tick(0);g.disabled=true;$('#reveal').disabled=true});
+
+/* flashcards */
+const cards=[
+['plan','Poor planning and unrealistic timelines','Schedules set to win a bid, not to fit the work.','On site: crews rush concrete work or skip inspections to keep up with a promised date.'],
+['budget','Budget mismanagement','Costs underestimated, funds run dry.','On site: the contingency is gone by month four, suppliers go unpaid and work stalls.'],
+['comms','Weak stakeholder communication','People working from different pictures.','On site: the client changes a design, but the crew keeps building from the old drawings.'],
+['design','Design and engineering failures','Flawed calculations or off-design work.','On site: what gets built differs from what was designed, leaving no margin for error.'],
+['risk','Risk blindness','Site, weather and supply risks go unplanned.','On site: nobody reads the soil report, and the rainy season floods the foundations.']];
+let flipped=new Set();
+$('#cards').innerHTML=cards.map((c,i)=>'<button class="flip" data-i="'+i+'" aria-pressed="false" aria-label="'+c[1]+'. Flip card"><div class="in"><div class="face front"><img src="img/fc-'+i+'.jpg" alt=""><h3>'+c[1]+'</h3><p class="note">Tap to flip</p></div><div class="face back"><b>'+c[1]+'</b><p>'+c[2]+'</p><p>'+c[3]+'</p></div></div></button>').join('');
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);flipped.add(b.dataset.i);$('#flipcount').textContent=flipped.size+' of 5 cards flipped';if(flipped.size===5)tick(1)}));
+
+/* drag and drop */
+const causes=['Poor planning','Budget','Communication','Design','Risk blindness'];
+const items=[['The bid promised 9 months. Crews are removing formwork early to keep pace.',0],['The contingency was used up by month four. Suppliers are now unpaid.',1],['The client changed the layout, but the site team kept building to the old drawings.',2],['A beam was sized using an outdated load standard.',3],['Nobody checked the soil report before the rainy season.',4]];
+let sel=null;
+function build(){const order=[3,0,4,1,2];$('#pool').innerHTML=order.map(i=>'<div class="chip" draggable="true" tabindex="0" role="button" data-k="'+i+'">'+items[i][0]+'</div>').join('');
+$('#zones').innerHTML=causes.map((c,i)=>'<div class="zone" data-z="'+i+'" tabindex="0" role="button" aria-label="Drop into '+c+'"><h3>'+c+'</h3></div>').join('');
+$('#dndmsg').textContent='';bind()}
+function place(chip,zone){chip.classList.remove('sel','right','wrong');chip.querySelector('.mark')?.remove();zone.appendChild(chip);sel=null}
+function bind(){document.querySelectorAll('.chip').forEach(c=>{
+c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text',c.dataset.k)});
+const pick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));sel=c;c.classList.add('sel')};
+c.addEventListener('click',e=>{e.stopPropagation();pick()});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
+document.querySelectorAll('.zone,#pool').forEach(z=>{
+z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over')});z.addEventListener('dragleave',()=>z.classList.remove('over'));
+z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('over');const c=document.querySelector('.chip[data-k="'+e.dataTransfer.getData('text')+'"]');if(c)place(c,z)});
+const put=()=>{if(sel)place(sel,z)};z.addEventListener('click',put);z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();put()}})})}
+$('#check').addEventListener('click',()=>{let n=0,placed=0;document.querySelectorAll('.zone .chip').forEach(c=>{placed++;const ok=items[c.dataset.k][1]==c.parentElement.dataset.z;c.classList.toggle('right',ok);c.classList.toggle('wrong',!ok);c.querySelector('.mark')?.remove();c.insertAdjacentHTML('beforeend','<span class="mark" style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?'Correct':'Not quite. Try another cause.')+'</span>');if(ok)n++});
+$('#dndmsg').textContent=placed<5?'Sort all five reports first. '+n+' of '+placed+' placed correctly so far.':(n===5?'All five correct. You can spot the causes.':n+' of 5 correct. Move the ones marked “not quite” and check again.')});
+$('#reset').addEventListener('click',build);build();
+
+/* hotspots */
+const spots=[
+{x:63,y:62,t:'The pool deck',b:'The deck was built flat, so rainwater pooled instead of draining away. In 2018 an engineer found its waterproofing had failed and warned of major structural damage to the concrete below.',w:'Maintenance failure'},
+{x:46,y:80,t:'Slabs and columns below',b:'NIST found the collapse began here. Connections between the pool deck slab and the garage columns started to fail in early June 2021, weeks before the collapse.',w:'Design and construction failure'},
+{x:30,y:40,t:'The tower',b:'Investigators found the structure had too little margin for error from the start, and parts were built differently from the design. Extra loads added over 40 years used up what margin was left.',w:'Design failure'},
+{x:16,y:66,t:'The management office',b:'The reserve fund held $777K against a repair bill of over $9M. There had been no professional reserve study since at least 2016, and the board spent years debating who should pay.',w:'Financial and oversight failure'}];
+const seen=new Set();
+$('#stage').insertAdjacentHTML('beforeend',spots.map((s,i)=>'<button class="pin" style="left:'+s.x+'%;top:'+s.y+'%" data-s="'+i+'" aria-pressed="false" aria-label="'+s.t+'">'+(i+1)+'</button>').join(''));
+document.querySelectorAll('.pin').forEach(p=>p.addEventListener('click',()=>{const s=spots[p.dataset.s];document.querySelectorAll('.pin').forEach(x=>x.setAttribute('aria-pressed','false'));p.setAttribute('aria-pressed','true');p.classList.add('seen');seen.add(p.dataset.s);
+$('#panel').innerHTML='<p class="note" style="font-weight:700;color:var(--blue)">'+s.w+'</p><h3 style="margin-top:4px">'+s.t+'</h3><p>'+s.b+'</p>';$('#hotcount').textContent=seen.size+' of 4 explored.';if(seen.size===4)tick(2)}));
+
+/* timeline nav */
+const tl=$('#tl');const step=()=>tl.querySelector('article').offsetWidth+18;
+$('#next').addEventListener('click',()=>tl.scrollBy({left:step(),behavior:'smooth'}));$('#prev').addEventListener('click',()=>tl.scrollBy({left:-step(),behavior:'smooth'}));
+tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tl.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();tl.scrollBy({left:-step()})}});
+
+/* margin slider */
+const yrs=[['1981',62,56,'Completed with a thin safety margin. NIST found the margins against failure were too narrow from the start.'],['1980s to 2010s',58,64,'Extra loads are added over four decades, and water keeps soaking the flat pool deck.'],['2018',52,70,'An engineer warns of major structural damage. The gap is closing.'],['Early June 2021',47,73,'Slab connections under the pool deck begin to fail. Nobody can see it yet.'],['24 June 2021',40,74,'The load is greater than what the structure can carry. It collapses.']];
+const ys=$('#years');function yr(){const v=yrs[ys.value];$('#yr').textContent=v[0];$('#cap').style.width=v[1]+'%';$('#load').style.width=v[2]+'%';$('#yrtext').textContent=v[3];$('#capt').textContent='';$('#loadt').textContent=v[2]>v[1]?'Over the limit':'';ys.setAttribute('aria-valuetext',v[0])}
+ys.addEventListener('input',yr);yr();
+
+/* quiz */
+const qs=[
+['A 2018 report flags serious damage, but repairs are put off for years. Which principle was broken most directly?',['Assess early','Communicate openly','Act on warnings','Budget alignment'],2,'The warning existed in 2018. The failure was not acting on it for almost three years.'],
+['The reserve fund held $777K against a repair bill of over $9M. What does this show?',['The engineer priced the repairs wrongly','Financial risk was not assessed and funded early','Only the pool deck needed attention','Older buildings don’t need reserve funds'],1,'Without a reserve study and proper funding, urgent repairs turned into a fight over money.'],
+['What is the main lesson of this case for anyone managing a building or project?',['Collapses are sudden accidents that can’t be predicted','One bad inspection was the only cause','If a building looks stable, it is safe','Design, maintenance, finance and oversight failures stack up'],3,'No single cause explains the collapse. Several failures built on each other over time.']];
+const ans={};
+$('#qs').innerHTML=qs.map((q,i)=>'<div class="q"><h3>'+(i+1)+'. '+q[0]+'</h3><div class="opts">'+q[1].map((o,j)=>'<button class="opt" data-q="'+i+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+'</div><p class="fb" id="fb'+i+'" aria-live="polite"></p></div>').join('');
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.q,j=+b.dataset.j,q=qs[i];if(ans[i]!==undefined)return;ans[i]=j;
+document.querySelectorAll('.opt[data-q="'+i+'"]').forEach(x=>{const k=+x.dataset.j;if(k===q[2])x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+const ok=j===q[2];const f=$('#fb'+i);f.style.color=ok?'var(--ok)':'var(--bad)';f.textContent=(ok?'Correct. ':'Not quite. The answer is '+String.fromCharCode(65+q[2])+'. ')+q[3];
+const n=Object.keys(ans).length;if(n===3){const s=qs.filter((q,i)=>ans[i]===q[2]).length;$('#score').textContent='You scored '+s+' of 3.';tick(3)}}));
+
+/* commitment */
+const t=$('#commit');t.value=store.get('cpf-commit')||'';t.addEventListener('input',()=>store.set('cpf-commit',t.value));
+}
+</script>
+</body>
+</html>
