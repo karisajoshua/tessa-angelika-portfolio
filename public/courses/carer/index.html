@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who cares for the carer?</title>
+<meta name="claude:search" content="An interactive story course on mental health and wellbeing for healthcare workers. Learners follow nurse Aline through one hospital shift, screen by screen, with a check-in, a mental health continuum slider, a burnout matching activity, psychological first aid and colleague conversations as chat-style branching scenarios, and a personal wellbeing plan. Warm paper and terracotta storybook design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6efe5;--paper2:#efe4d4;--ink:#2b2130;--soft:#6a5c63;--terra:#bf4e36;--terral:#f3d9cc;--sage:#4f7a63;--sagel:#dcebe1;--plum:#4b3350;--sun:#e7a83e;--card:#fffaf3;--line:#e2d3c0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font:20px/1.6 "DM Sans",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(48px,7.5vw,96px)}h2{font-size:clamp(36px,5vw,58px)}h3{font-size:26px}
+p{margin:0}em.it{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--terra)}
+button{font:500 18px "DM Sans",Arial,sans-serif;cursor:pointer;min-height:48px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 24px}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
+.small{font-size:16px;color:var(--soft)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--line);padding:12px max(4vw,16px);display:flex;align-items:center;gap:18px}
+.clock{display:flex;align-items:center;gap:10px;font:600 22px Fraunces,Georgia,serif}
+.clock svg{width:34px;height:34px}
+.chap{font-size:16px;color:var(--soft);font-weight:500}
+.track{flex:1;height:6px;background:var(--paper2);border-radius:3px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--terra);transition:width .5s}
+.brandname{font-size:15px;font-weight:700;color:var(--plum)}
+@media(max-width:700px){.brandname,.track{display:none}.bar{justify-content:space-between}}
+
+/* screens */
+main{flex:1;display:flex}
+.scr{display:none;flex:1;padding:clamp(36px,6vw,80px) max(5vw,16px) 40px}
+.scr.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1100px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:30px}}
+.kick{font-size:17px;font-weight:700;color:var(--terra);margin-bottom:14px}
+.lead{font-size:22px;color:var(--soft);margin-top:18px;max-width:60ch}
+.story{background:var(--card);border-left:6px solid var(--terra);border-radius:4px 18px 18px 4px;padding:22px 26px;margin-top:26px;font-size:20px}
+.story b{font-family:Fraunces,Georgia,serif}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:28px}
+.fb{margin-top:14px;font-size:19px;min-height:30px}
+.good{color:var(--sage)}.bad{color:var(--terra)}
+
+/* nav */
+.nav{position:sticky;bottom:0;background:var(--paper);border-top:1.5px solid var(--line);padding:12px max(4vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--terra)}.dots i.seen{background:var(--ink)}
+@media(max-width:560px){.dots{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+<div class="clock" aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><line id="hh" x1="20" y1="20" x2="20" y2="11" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line id="mm" x1="20" y1="20" x2="20" y2="7" stroke="var(--terra)" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="2" fill="var(--ink)"/></svg><span id="time">06:30</span></div>
+<span class="chap" id="chap">Before the shift</span>
+<div class="track"><i id="trk"></i></div>
+<span class="brandname">Who cares for the carer?</span>
+</div>
+
+<main>
+
+<!-- 0 COVER -->
+<style>
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.cover svg{width:100%;height:auto}
+@media(max-width:860px){.cover .wrap{grid-template-columns:1fr}}
+</style>
+<section class="scr cover" data-time="06:30" data-label="Before the shift">
+<div class="wrap">
+<div>
+<p class="kick">Wellbeing for healthcare workers · 20 minutes</p>
+<h1>Who cares for the <em class="it">carer?</em></h1>
+<p class="lead">One nurse. One shift. Five skills to protect your mind.</p>
+<div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap"><button data-go="next">Start the shift</button></div>
+</div>
+<svg viewBox="0 0 440 420" role="img" aria-label="Illustration of a nurse holding a warm cup, with a sun rising behind her">
+<circle cx="250" cy="180" r="150" fill="var(--terral)"/>
+<circle cx="250" cy="180" r="96" fill="var(--sun)" opacity=".55"/>
+<path d="M120 420c0-90 58-150 130-150s130 60 130 150z" fill="var(--plum)"/>
+<path d="M214 270l36 40 36-40" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linejoin="round"/>
+<rect x="238" y="300" width="24" height="24" rx="4" fill="var(--paper)"/><path d="M250 304v16M242 312h16" stroke="var(--terra)" stroke-width="4"/>
+<ellipse cx="250" cy="196" rx="56" ry="64" fill="#7a4a35"/>
+<path d="M190 186c-4-56 32-84 62-84s64 26 58 82c-14-30-40-40-60-40s-48 12-60 42z" fill="var(--ink)"/>
+<path d="M226 210q24 18 48 0" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="230" cy="188" r="5" fill="var(--ink)"/><circle cx="270" cy="188" r="5" fill="var(--ink)"/>
+<rect x="286" y="318" width="54" height="56" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+<path d="M340 332h10a12 12 0 0 1 0 24h-10" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<path d="M302 304c-6-10 6-14 0-24M322 304c-6-10 6-14 0-24" fill="none" stroke="var(--terra)" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+</section>
+
+<!-- 1 CHECK-IN -->
+<style>
+.mood{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.mood button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700}
+.mood button svg{width:56px;height:56px}
+.mood button[aria-pressed=true]{border-color:var(--terra);background:var(--terral)}
+.objs{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.objs li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;font-size:20px}
+.objs span.n{width:40px;height:40px;border-radius:50%;background:var(--plum);color:var(--paper);display:grid;place-items:center;font:600 19px Fraunces,Georgia,serif}
+@media(max-width:560px){.mood{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="scr" data-time="06:30" data-label="Check in">
+<div class="wrap two">
+<div>
+<p class="kick">06:30 · Before handover</p>
+<h2>First, how are <em class="it">you</em> arriving today?</h2>
+<p class="lead">Ten seconds. No wrong answer.</p>
+<div class="mood" id="mood">
+<button aria-pressed="false" data-m="0"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="13" fill="var(--sun)"/><g stroke="var(--sun)" stroke-width="4" stroke-linecap="round"><path d="M30 6v6M30 48v6M6 30h6M48 30h6M13 13l4 4M43 43l4 4M47 13l-4 4M17 43l-4 4"/></g></svg>Bright</button>
+<button aria-pressed="false" data-m="1"><svg viewBox="0 0 60 60"><circle cx="22" cy="24" r="10" fill="var(--sun)"/><path d="M18 46h28a10 10 0 0 0 0-20 14 14 0 0 0-27 4 8 8 0 0 0-1 16z" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/></svg>Okay</button>
+<button aria-pressed="false" data-m="2"><svg viewBox="0 0 60 60"><path d="M14 40h32a11 11 0 0 0 0-22 15 15 0 0 0-29 4 9 9 0 0 0-3 18z" fill="#c9bfb8" stroke="var(--ink)" stroke-width="3"/><path d="M22 46l-3 7M32 46l-3 7M42 46l-3 7" stroke="var(--plum)" stroke-width="3" stroke-linecap="round"/></svg>Heavy</button>
+<button aria-pressed="false" data-m="3"><svg viewBox="0 0 60 60"><path d="M14 36h32a11 11 0 0 0 0-22 15 15 0 0 0-29 4 9 9 0 0 0-3 18z" fill="#8f8189" stroke="var(--ink)" stroke-width="3"/><path d="M32 38l-6 10h8l-5 10" fill="none" stroke="var(--sun)" stroke-width="3.5" stroke-linejoin="round"/></svg>Stormy</button>
+</div>
+<p class="fb" id="moodfb" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3>Today you’ll learn to</h3>
+<ul class="objs">
+<li><span class="n">1</span><span>Read the <b>continuum</b></span></li>
+<li><span class="n">2</span><span>Spot <b>burnout</b></span></li>
+<li><span class="n">3</span><span>Use <b>Look, Listen, Link</b></span></li>
+<li><span class="n">4</span><span>Reach a <b>colleague</b></span></li>
+<li><span class="n">5</span><span>Build <b>your plan</b></span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- 2 WHY IT MATTERS -->
+<style>
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
+.big .card{text-align:left}
+.big b{display:block;font:600 clamp(46px,6vw,72px)/1 Fraunces,Georgia,serif;color:var(--terra)}
+.big .card:nth-child(2) b{color:var(--plum)}
+.reveal{margin-top:10px}
+.hide{display:none}
+@media(max-width:700px){.big{grid-template-columns:1fr}}
+</style>
+<section class="scr" data-time="08:00" data-label="Why it matters">
+<div class="wrap">
+<p class="kick">08:00 · Ward round</p>
+<h2>Caring work is heavy work.</h2>
+<p class="lead">Tap each card.</p>
+<div class="big">
+<button class="card reveal" data-r="a" style="color:var(--ink);border-radius:22px;text-align:left;display:block;padding:28px;min-height:190px"><span class="small">Workdays lost each year to depression and anxiety</span><b id="ra" class="hide">12 billion</b><span id="ta" class="small" style="font-weight:700;color:var(--terra)">Tap to reveal</span></button>
+<button class="card reveal" data-r="b" style="color:var(--ink);border-radius:22px;text-align:left;display:block;padding:28px;min-height:190px"><span class="small">Lost each year to the global economy</span><b id="rb" class="hide">US$1 trillion</b><span id="tb" class="small" style="font-weight:700;color:var(--terra)">Tap to reveal</span></button>
+</div>
+<div class="story"><b>The good news:</b> good work can also <em>protect</em> your mind.</div>
+<p class="small" style="margin-top:14px">Source: WHO and ILO, 2022.</p>
+</div>
+</section>
+
+<!-- 3 CONTINUUM -->
+<style>
+.cont{margin-top:28px}
+.band4{display:grid;grid-template-columns:repeat(4,1fr);border-radius:16px;overflow:hidden;font-weight:700;font-size:17px;text-align:center}
+.band4 span{padding:12px 6px;color:#fff}
+input[type=range]{width:100%;height:48px;accent-color:var(--terra);margin-top:6px}
+.state{margin-top:16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center}
+.state .card h3{font-size:24px;margin-bottom:8px}
+@media(max-width:700px){.state{grid-template-columns:80px 1fr;gap:16px}.state svg{width:80px!important;height:80px!important}.band4{font-size:14px}}
+</style>
+<section class="scr" data-time="10:30" data-label="The continuum">
+<div class="wrap">
+<p class="kick">10:30 · A quiet moment at the nurses’ station</p>
+<h2>Mental health moves. Like weather.</h2>
+<p class="lead">Drag the slider. Watch Aline change.</p>
+<div class="cont card">
+<div class="band4" aria-hidden="true"><span style="background:var(--sage)">Thriving</span><span style="background:#8a9a4f">Coping</span><span style="background:var(--sun);color:var(--ink)">Struggling</span><span style="background:var(--terra)">Unwell</span></div>
+<label for="cs" class="small" style="display:block;margin-top:14px">Move Aline</label>
+<input id="cs" type="range" min="0" max="3" step="1" value="0">
+<div class="state">
+<svg viewBox="0 0 120 120" aria-hidden="true" style="width:120px;height:120px"><circle id="cface" cx="60" cy="60" r="54" fill="var(--sage)"/><circle cx="42" cy="50" r="6" fill="var(--ink)"/><circle cx="78" cy="50" r="6" fill="var(--ink)"/><path id="cmouth" d="M38 76 Q60 96 82 76" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></svg>
+<div><h3 id="cst" style="font-size:34px">Thriving</h3><p id="csa" style="font-size:22px;margin-top:4px"></p><p style="margin-top:12px;font-size:20px"><b>Helps:</b> <span id="csh"></span></p></div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- 4 BURNOUT MATCH -->
+<style>
+.match{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;margin-top:28px}
+.th{display:grid;gap:12px}
+.th button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;text-align:left;font:italic 500 21px/1.4 Fraunces,Georgia,serif;padding:16px 20px}
+.th button.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--terral)}
+.th button.done{border-color:var(--sage);background:var(--sagel)}
+.th button small{display:block;font:700 15px "DM Sans",Arial,sans-serif;color:var(--sage);margin-top:6px}
+.dims{display:grid;gap:12px}
+.dims button{background:var(--plum);color:var(--paper);border:0;border-radius:18px;text-align:left;padding:16px 20px;font-weight:700}
+.dims button span{display:block;font-weight:400;font-size:16px;opacity:.85}
+@media(max-width:860px){.match{grid-template-columns:1fr}}
+</style>
+<section class="scr" data-time="13:00" data-label="Burnout">
+<div class="wrap">
+<p class="kick">13:00 · Lunch, eaten standing up</p>
+<h2>Is it a bad week, or is it <em class="it">burnout?</em></h2>
+<p class="lead">Tap a thought. Then tap its sign.</p>
+<div class="match">
+<div class="th" id="th">
+<button data-d="b">“They’re just bed numbers now.”</button>
+<button data-d="a">“Nine hours’ sleep. Still exhausted.”</button>
+<button data-d="c">“I used to be good at this.”</button>
+</div>
+<div class="dims" id="dims">
+<button data-d="a">Exhaustion<span>Drained of energy</span></button>
+<button data-d="b">Mental distance<span>Cynical or detached</span></button>
+<button data-d="c">Reduced effectiveness<span>Doubting your ability</span></button>
+</div>
+</div>
+<p class="fb" id="mfb" aria-live="polite"></p>
+<p class="small" style="margin-top:6px">Source: WHO, ICD-11.</p>
+</div>
+</section>
+
+<!-- 5 PFA CHAT -->
+<style>
+.chat{max-width:760px;margin:26px auto 0;display:grid;gap:12px}
+.msg{display:flex;gap:12px;align-items:flex-end;animation:in .35s ease}
+.msg .av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 18px Fraunces,Georgia,serif;color:#fff}
+.msg .bub{background:var(--card);border:1.5px solid var(--line);border-radius:20px 20px 20px 6px;padding:14px 18px;max-width:82%}
+.msg.me{flex-direction:row-reverse}.msg.me .bub{background:var(--plum);color:var(--paper);border-color:var(--plum);border-radius:20px 20px 6px 20px}
+.msg .bub small{display:block;font-size:14px;font-weight:700;opacity:.7;margin-bottom:2px}
+.coach{background:var(--sagel);border-radius:16px;padding:14px 18px;font-size:18px}
+.coach.no{background:var(--terral)}
+.coach b{display:block}
+.opts{display:grid;gap:10px;margin-top:6px}
+.opts button{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:16px;text-align:left;font-weight:500}
+.step{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--plum);color:var(--paper);margin-right:6px}
+</style>
+<section class="scr" data-time="15:30" data-label="Psychological first aid">
+<div class="wrap">
+<p class="kick">15:30 · The corridor outside Ward 4</p>
+<h2>Look. Listen. <em class="it">Link.</em></h2>
+<p class="lead">Uwase just got bad news. Choose what Aline does.</p>
+<div class="chat" id="pfa" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- 6 COLLEAGUE CHAT -->
+<section class="scr" data-time="18:00" data-label="A colleague">
+<div class="wrap">
+<p class="kick">18:00 · The staff room</p>
+<h2>“I’m fine.” <em class="it">Are they?</em></h2>
+<p class="lead">Six nights straight. Help Aline reach Eric.</p>
+<div class="chat" id="col" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- 7 PLAN -->
+<style>
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.picks button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:20px;text-align:left;padding:18px;display:flex;flex-direction:column;gap:6px;font-weight:500;min-height:120px}
+.picks button b{font:600 22px Fraunces,Georgia,serif}.picks .ic{font-size:34px;line-height:1}
+.picks button[aria-pressed=true]{background:var(--sagel);border-color:var(--sage)}
+.picks button[aria-pressed=true] b::after{content:" ✓";color:var(--sage)}
+.plan{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+textarea{width:100%;min-height:70px;font:19px "DM Sans",Arial,sans-serif;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:8px}
+@media(max-width:860px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}.plan{grid-template-columns:1fr}}
+@media(max-width:520px){.picks{grid-template-columns:1fr}}
+</style>
+<section class="scr" data-time="20:00" data-label="Your plan">
+<div class="wrap">
+<p class="kick">20:00 · Handover done, bag on shoulder</p>
+<h2>Now, your turn. Build a plan you’ll <em class="it">keep.</em></h2>
+<p class="lead">Pick three small habits.</p>
+<div class="picks" id="picks">
+<button aria-pressed="false"><span class="ic">🍲</span><b>Real breaks</b>Eat sitting down.</button>
+<button aria-pressed="false"><span class="ic">🎧</span><b>Switch off</b>A song or walk after work.</button>
+<button aria-pressed="false"><span class="ic">🌙</span><b>Protect sleep</b>Screens off before bed.</button>
+<button aria-pressed="false"><span class="ic">🚶🏾‍♀️</span><b>Move a little</b>Ten minutes a day.</button>
+<button aria-pressed="false"><span class="ic">💬</span><b>Talk it out</b>Debrief hard cases.</button>
+<button aria-pressed="false"><span class="ic">✋🏾</span><b>Say no, kindly</b>Skip one extra shift.</button>
+</div>
+<p class="fb" id="pkfb" aria-live="polite"></p>
+<div class="plan">
+<div class="card"><h3>My warning sign</h3><textarea id="sign" aria-label="My early warning sign" placeholder="I stop replying to friends."></textarea></div>
+<div class="card"><h3>My go-to person</h3><textarea id="who" aria-label="My go-to person" placeholder="My ward manager."></textarea></div>
+</div>
+<p class="small" style="margin-top:10px">Saved in this browser only.</p>
+</div>
+</section>
+
+<!-- 8 QUIZ -->
+<style>
+.qz{display:grid;gap:18px;margin-top:26px}
+.qz .card h3{font:600 23px/1.35 "DM Sans",Arial,sans-serif}
+.qo{display:grid;gap:10px;margin-top:14px}
+.qo button{background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:16px;text-align:left;font-weight:500}
+.qo button.right{border-color:var(--sage);background:var(--sagel)}.qo button.wrong{border-color:var(--terra);background:var(--terral)}
+</style>
+<section class="scr" data-time="20:45" data-label="Check your learning">
+<div class="wrap">
+<p class="kick">20:45 · On the bus home</p>
+<h2>Three quick questions.</h2>
+<div class="qz" id="qz"></div>
+<p id="qscore" style="font:600 28px Fraunces,Georgia,serif;margin-top:20px" aria-live="polite"></p>
+</div>
+</section>
+
+<!-- 9 END -->
+<style>
+.end{background:var(--plum);color:var(--paper)}.end .kick{color:var(--sun)}.end .lead{color:#e6d9e6}
+.end h2{font-size:clamp(44px,6.5vw,80px)}.end em.it{color:var(--sun)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.sum div{background:rgba(255,255,255,.08);border-radius:18px;padding:20px}
+.sum b{display:block;font:600 22px Fraunces,Georgia,serif;color:var(--sun);margin-bottom:4px}
+.help{margin-top:26px;border:2px solid var(--sun);border-radius:18px;padding:20px 24px;font-size:19px}
+@media(max-width:760px){.sum{grid-template-columns:1fr}}
+</style>
+<section class="scr end" data-time="21:00" data-label="Shift complete">
+<div class="wrap">
+<p class="kick">21:00 · Home</p>
+<h2>Shift complete. <em class="it">Rest well.</em></h2>
+<p class="lead">Caring for you is part of caring for them.</p>
+<div class="sum">
+<div><b>Notice</b>Where are you today?</div>
+<div><b>Respond</b>Look. Listen. Link.</div>
+<div><b>Practise</b>Three small habits.</div>
+</div>
+<div class="help"><b style="font-family:Fraunces,Georgia,serif;font-size:22px">Heavy day? You’re not alone.</b><br>Rwanda: call <b>114</b> (free health line) or <b>112</b> in an emergency. Elsewhere, call your local services.</div>
+<p style="margin-top:26px;font-size:16px;color:#d5c6d6">Reimagined from a Mental Health and Wellbeing course designed for healthcare learners at the University of Global Health Equity, with AfroCloud Technologies. Instructional design sample by Tessa Angelika Mmaitsi · tessaangelika.com</p>
+</div>
+</section>
+
+</main>
+
+<div class="nav">
+<button class="ghost" id="back">Back</button>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<button id="next">Next</button>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const scr=$$('.scr');let cur=0;
+$('#dots').innerHTML=scr.map(()=>'<i></i>').join('');
+function show(i){cur=Math.max(0,Math.min(scr.length-1,i));scr.forEach((s,k)=>s.classList.toggle('on',k===cur));
+const s=scr[cur];$('#time').textContent=s.dataset.time;$('#chap').textContent=s.dataset.label;
+const [h,m]=s.dataset.time.split(':').map(Number);$('#hh').setAttribute('transform','rotate('+((h%12)*30+m/2)+' 20 20)');$('#mm').setAttribute('transform','rotate('+(m*6)+' 20 20)');
+$('#trk').style.width=(cur/(scr.length-1)*100)+'%';
+$$('#dots i').forEach((d,k)=>{d.className=k===cur?'on':(k<cur?'seen':'')});
+$('#back').disabled=cur===0;$('#next').textContent=cur===scr.length-1?'Start again':'Next';
+window.scrollTo(0,0)}
+$('#next').addEventListener('click',()=>show(cur===scr.length-1?0:cur+1));
+$('#back').addEventListener('click',()=>show(cur-1));
+$$('[data-go=next]').forEach(b=>b.addEventListener('click',()=>show(cur+1)));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+/* mood */
+const mt=['Lovely. Notice what’s helping.','Okay is a real answer.','Be gentle with yourself today.','Tell one person today. You’re not alone.'];
+$$('#mood button').forEach(b=>b.addEventListener('click',()=>{$$('#mood button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#moodfb').textContent=mt[b.dataset.m]}));
+
+/* reveal */
+$$('.reveal').forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.r;$('#r'+r).classList.remove('hide');$('#t'+r).classList.add('hide')}));
+
+/* continuum */
+const cs=[['Thriving','Rested. Laughing with the team.','Notice what’s working.'],['Coping','Tired, but bounces back.','Protect breaks and sleep.'],['Struggling','Skipping meals. Dreading shifts.','Tell someone. Ease the load.'],['Unwell','Can’t sleep. Can’t cope.','Get professional support now.']];
+const mouths=['M38 76 Q60 96 82 76','M40 80 Q60 88 80 80','M40 84 L80 84','M38 90 Q60 72 82 90'];
+const cc=['var(--sage)','#8a9a4f','var(--sun)','var(--terra)'];
+function setC(v){$('#cst').textContent=cs[v][0];$('#cst').style.color=cc[v];$('#csa').textContent=cs[v][1];$('#csh').textContent=cs[v][2];$('#cface').setAttribute('fill',cc[v]);$('#cmouth').setAttribute('d',mouths[v])}
+$('#cs').addEventListener('input',e=>setC(+e.target.value));setC(0);
+
+/* burnout match */
+let pick=null,matched=0;
+$$('#th button').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('done'))return;$$('#th button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b;$('#mfb').textContent='Now tap the sign it matches.';$('#mfb').className='fb'}));
+const dn={a:'Exhaustion',b:'Mental distance',c:'Reduced effectiveness'};
+$$('#dims button').forEach(b=>b.addEventListener('click',()=>{if(!pick){$('#mfb').textContent='Tap one of Aline’s thoughts first.';return}
+if(pick.dataset.d===b.dataset.d){pick.classList.remove('sel');pick.classList.add('done');pick.insertAdjacentHTML('beforeend','<small>'+dn[b.dataset.d]+'</small>');pick=null;matched++;$('#mfb').className='fb good';$('#mfb').textContent=matched===3?'All three. Weeks of any one? Talk to someone.':'Correct. '+(3-matched)+' to go.'}
+else{$('#mfb').className='fb bad';$('#mfb').textContent='Not quite. Try another.'}}));
+
+/* chat engine */
+const av={U:['U','var(--terra)'],A:['A','var(--plum)'],E:['E','var(--sage)']};
+function chat(el,flow){let i=0;const box=$(el);
+function say(w,t,me){box.insertAdjacentHTML('beforeend','<div class="msg'+(me?' me':'')+'"><span class="av" style="background:'+av[w][1]+'">'+av[w][0]+'</span><div class="bub"><small>'+({U:'Uwase',A:'Aline',E:'Eric'})[w]+'</small>'+t+'</div></div>')}
+function step(){const s=flow[i];if(!s){return}
+if(s.say){say(s.say[0],s.say[1]);i++;step();return}
+if(s.end){box.insertAdjacentHTML('beforeend','<div class="coach"><b>'+s.end[0]+'</b>'+s.end[1]+'</div>');return}
+const o=document.createElement('div');o.className='opts';o.innerHTML=(s.tag?'<div><span class="step">'+s.tag+'</span></div>':'')+s.ask.map((a,k)=>'<button data-k="'+k+'">'+a[0]+'</button>').join('');box.appendChild(o);
+o.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const a=s.ask[+btn.dataset.k];
+if(a[1]){o.remove();say('A',a[0],true);box.insertAdjacentHTML('beforeend','<div class="coach"><b>Yes.</b> '+a[2]+'</div>');i++;setTimeout(step,250)}
+else{btn.disabled=true;btn.insertAdjacentHTML('beforeend','<span class="bad" style="display:block;font-size:16px;margin-top:4px">'+a[2]+'</span>')}}))}
+step()}
+chat('#pfa',[
+{say:['U','They said it’s serious. I can’t breathe.']},
+{tag:'Look',ask:[['Keep walking. She needs a doctor.',0,'Stop. She’s alone and in distress.'],['Guide her to a quiet chair.',1,'Look: check safety and distress first.'],['Ask her to calm down.',0,'That rarely helps. Make her safe first.']]},
+{say:['U','My mother is all I have here.']},
+{tag:'Listen',ask:[['“Everything will be fine.”',0,'Don’t promise what you can’t keep.'],['“I’m Aline. I’m here. What’s worrying you most?”',1,'Listen: stay calm, let her lead.'],['Explain the full diagnosis.',0,'Not now. Listen first.']]},
+{say:['U','My phone is dead. I can’t reach my brothers.']},
+{tag:'Link',ask:[['Lend a charger. Show her food and who to ask.',1,'Link: connect her to help and family.'],['Remind her visiting hours end soon.',0,'That meets none of her needs.'],['Give her your personal number.',0,'Kind, but not sustainable.']]},
+{end:['That’s psychological first aid.','Safe. Heard. Connected. That’s enough.']}]);
+chat('#col',[
+{say:['E','I’m fine. Just tired.']},
+{ask:[['“You shouted at a patient today.”',0,'Blame makes people defensive.'],['“Six nights is a lot. Tea and a chat?”',1,'Name what you see. Offer time.'],['“We’re all tired. Toughen up.”',0,'That shuts him down.']]},
+{say:['E','I keep replaying the child we lost.']},
+{ask:[['“That sounds so hard. Thank you for telling me.”',1,'Thank him. Keep listening.'],['“Don’t think about it.”',0,'Feelings don’t switch off on command.'],['Change the subject.',0,'He’ll feel more alone.']]},
+{say:['E','I don’t know who to talk to.']},
+{ask:[['“Let’s talk to the ward manager together.”',1,'Encourage support. Offer to go with him.'],['“A day off will fix it.”',0,'It may need more than rest.'],['“I’m not a counsellor.”',0,'You don’t need to be.']]},
+{end:['Notice. Ask. Listen. Encourage.','You don’t need perfect words. Just start.']}]);
+
+/* plan picks */
+let pp=[];try{pp=JSON.parse(store.get('mh-picks')||'[]')}catch(e){}
+const pb=$$('#picks button');
+function drawP(){pb.forEach((b,k)=>b.setAttribute('aria-pressed',pp.includes(k)));$('#pkfb').textContent=pp.length?pp.length+' of 3'+(pp.length===3?'. That’s your plan.':''):''}
+pb.forEach((b,k)=>b.addEventListener('click',()=>{if(pp.includes(k))pp=pp.filter(x=>x!==k);else if(pp.length<3)pp.push(k);else{$('#pkfb').textContent='Three is plenty.';return}store.set('mh-picks',JSON.stringify(pp));drawP()}));drawP();
+['sign','who'].forEach(id=>{const t=$('#'+id);t.value=store.get('mh-'+id)||'';t.addEventListener('input',()=>store.set('mh-'+id,t.value))});
+
+/* quiz */
+const qs=[['Drained and detached for weeks. What could it be?',['A bad week','Burnout','Laziness'],1,'Two of the three signs of burnout.'],['Psychological first aid starts with…',['Look','Listen','Link'],0,'Check safety and urgent needs first.'],['Best way to reach a struggling colleague?',['Tell them to toughen up','Name what you noticed, kindly','Wait for them to ask'],1,'Kind, specific, then listen.']];
+const ans={};
+$('#qz').innerHTML=qs.map((q,i)=>'<div class="card"><h3>'+(i+1)+'. '+q[0]+'</h3><div class="qo">'+q[1].map((o,j)=>'<button data-q="'+i+'" data-j="'+j+'">'+o+'</button>').join('')+'</div><p class="fb" id="qf'+i+'" aria-live="polite"></p></div>').join('');
+$$('.qo button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.q,j=+b.dataset.j,q=qs[i];if(ans[i]!==undefined)return;ans[i]=j;
+$$('.qo button[data-q="'+i+'"]').forEach(x=>{const k=+x.dataset.j;if(k===q[2])x.classList.add('right');else if(k===j)x.classList.add('wrong')});
+const f=$('#qf'+i);f.className='fb '+(j===q[2]?'good':'bad');f.textContent=(j===q[2]?'Correct. ':'Not quite. ')+q[3];
+if(Object.keys(ans).length===3)$('#qscore').textContent='You scored '+qs.filter((q,k)=>ans[k]===q[2]).length+' of 3.'}));
+
+show(0);
+}
+</script>
+</body>
+</html>
